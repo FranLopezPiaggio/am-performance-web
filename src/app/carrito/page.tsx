@@ -14,8 +14,6 @@ import {
 import { getWhatsAppUrlSafe } from "@/lib/whatsapp/service";
 import SuccessModal from "@/components/SuccessModal";
 
-// ponytail: CartDisclaimer hidden
-// import CartDisclaimer from '@/components/CartDisclaimer';
 import {
   trackCheckoutStarted,
   trackWhatsappClicked,
@@ -80,10 +78,7 @@ export default function CartPage() {
     updateQuantity,
     totalPrice,
     clearCart,
-    hasOnlyDelayedItems,
     hasDelayedItems,
-    hasMixedItems,
-    maxLeadDays,
   } = useCart();
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -232,14 +227,6 @@ export default function CartPage() {
           Tu Carrito
         </h1>
 
-        {/* ponytail: delivery disclaimer hidden */}
-        {/* <CartDisclaimer */}
-        {/*   hasOnlyDelayed={hasOnlyDelayedItems()} */}
-        {/*   hasDelayed={hasDelayedItems()} */}
-        {/*   hasMixed={hasMixedItems()} */}
-        {/*   maxLeadDays={maxLeadDays()} */}
-        {/* /> */}
-
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
           {/* Columna Izquierda: Lista de Items */}
           <div className="lg:col-span-2 space-y-4">
@@ -253,7 +240,7 @@ export default function CartPage() {
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover grayscale"
+                    className="object-cover"
                     referrerPolicy="no-referrer"
                   />
                 </div>

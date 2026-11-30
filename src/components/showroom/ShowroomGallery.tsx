@@ -18,13 +18,13 @@ export default function ShowroomGallery() {
           {gallery.map((img, i) => (
             <div
               key={i}
-              className="relative aspect-[3/4] overflow-hidden group bg-white/5 border border-white/10 brutal-shadow"
+              className="relative aspect-[3/4] overflow-hidden bg-white/5 border border-white/10 brutal-shadow transition-colors hover:border-neon-green/60"
             >
               <Image
                 src={img}
-                alt={`Showroom ${i}`}
+                alt={`Equipamiento del showroom de AM Performance, foto ${i + 1}`}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover"
                 sizes="100%"
               />
             </div>

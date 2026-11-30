@@ -45,3 +45,14 @@
 - Un solo origen de tokens: `tailwind.config.cjs`. No declarar variables CSS de color en `globals.css`.
 - Todo media con autoplay lleva botón visible de pausa/play y respeta `prefers-reduced-motion`.
 - Una sola animación de entrada (hero). El contenido below-the-fold no se anima al hacer scroll.
+
+## 2026-11-30 · contenido-editable-y-design-md · lección
+
+**Qué pasó:** Se cerraron los 6 minor del audit, el `grayscale` y los warnings de lint del catálogo/carrito, y se agregó contenido editable desde el admin: tabla `site_content` con RLS de solo lectura pública, API `GET/PATCH /api/admin/content` con allowlist de keys, pantalla `/admin/contenido`, cach con `unstable_cache` + fallback a constantes, e invalidación con `revalidateTag(tag, 'max')`. Además se creó `DESIGN.md` como fuente de verdad del sistema visual.
+
+**Por qué:** Los textos de confianza en constantes obligaban a un deploy para cambiarlos; un cliente de Supabase con cookies no se puede cachear, así que la lectura pública usa un cliente anon sin sesión. En Next 16 `revalidateTag` exige un segundo argumento de perfil (`'max'`). La primer corrida de tests pareció colgarse por contención en frío; con timeout amplio pasan 45/45 en ~70s.
+
+**Regla nueva:**
+- Toda claim de marketing editable vive en `site_content`; RLS solo SELECT y writes por service_role desde el admin. Nunca exponer writes públicos.
+- `revalidateTag(tag, 'max')` en Next 16 (firma de dos argumentos).
+- Gates de este repo: tests ~70s y build ~3min en frío; usar timeouts amplios antes de concluir que algo se colgó.

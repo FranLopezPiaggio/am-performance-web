@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
@@ -48,9 +48,12 @@ export default function CatalogoClient({ initialProducts, total, categories }: C
       )
     : null;
 
-  const filters: ProductFilters = {};
-  if (categoria) filters.categorySlug = categoria;
-  if (search) filters.search = search;
+  const filters = useMemo<ProductFilters>(() => {
+    const next: ProductFilters = {};
+    if (categoria) next.categorySlug = categoria;
+    if (search) next.search = search;
+    return next;
+  }, [categoria, search]);
 
   const handleLoadMore = useCallback(async () => {
     setIsLoadingMore(true);

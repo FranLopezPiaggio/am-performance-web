@@ -14,7 +14,8 @@ import {
   LogOut,
   Menu,
   X,
-  User
+  User,
+  FileText
 } from 'lucide-react';
 
 const adminNav = [
@@ -23,6 +24,7 @@ const adminNav = [
   { name: 'Proyectos', href: '/admin/proyectos', icon: FolderKanban },
   { name: 'Clientes', href: '/admin/leads', icon: Users },
   { name: 'Productos', href: '/admin?view=products', icon: Package },
+  { name: 'Contenido', href: '/admin/contenido', icon: FileText },
 ];
 
 export default function AdminLayout({

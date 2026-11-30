@@ -60,9 +60,6 @@ export default function ShowroomHero() {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-start lg:max-w-[52%]"
           >
-            <p className="text-neon-green font-bold uppercase tracking-[0.3em] text-sm mb-4">
-              AM <span className='text-white'>Performance</span>
-            </p>
             <h1 className="text-6xl md:text-8xl font-display uppercase tracking-tighter leading-none mb-6">
               SHOWROOM
             </h1>

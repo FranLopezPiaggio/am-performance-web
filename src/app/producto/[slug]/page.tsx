@@ -38,7 +38,7 @@ function ImageGallery({ images, productName }: { images: ProductImage[]; product
           src={optimizeCloudinaryUrl(current.image_url)}
           alt={current.alt_text ?? productName}
           fill
-          className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
+          className="object-cover"
           priority
           referrerPolicy="no-referrer"
         />

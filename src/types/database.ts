@@ -334,6 +334,21 @@ export interface OrderWithDetails extends Order {
 // DATABASE INTERFACE
 // ==========================================
 
+// ==========================================
+// 8. EDITABLE SITE CONTENT
+// ==========================================
+
+export interface SiteContent {
+  key: string;
+  value: string;
+  label: string;
+  group: string;
+  updated_at: string;
+}
+
+export type SiteContentInsert = Omit<SiteContent, 'updated_at'>;
+export type SiteContentUpdate = Partial<Pick<SiteContent, 'value' | 'label' | 'group'>>;
+
 export interface Database {
   public: {
     Tables: {
@@ -411,6 +426,11 @@ export interface Database {
         Row: ProjectConsultation;
         Insert: ProjectConsultationInsert;
         Update: ProjectConsultationUpdate;
+      };
+      site_content: {
+        Row: SiteContent;
+        Insert: SiteContentInsert;
+        Update: SiteContentUpdate;
       };
     };
   };

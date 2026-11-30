@@ -113,9 +113,6 @@ export default function ProyectosContent() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <p className="text-neon-green font-bold uppercase tracking-[0.3em] text-sm mb-4">
-                Diseño Profesional
-              </p>
               <h1 className="text-5xl md:text-7xl font-display uppercase tracking-tighter leading-none mb-6">
                 Diseñamos tu <span className="text-neon-green">gimnasio</span>
               </h1>
@@ -253,7 +250,7 @@ export default function ProyectosContent() {
                         onChange={handleChange}
                         className={`w-full bg-white/5 border ${errors.gymStyle ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors`}
                       >
-                        <option value="">Seleccionar...</option>
+                        <option value="">Seleccionar…</option>
                         <option value="commercial">Gimnasio Comercial</option>
                         <option value="crossfit">Box CrossFit</option>
                         <option value="boutique">Gimnasio Boutique</option>
@@ -275,7 +272,7 @@ export default function ProyectosContent() {
                       onChange={handleChange}
                       className={`w-full bg-white/5 border ${errors.budget ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors`}
                     >
-                      <option value="">Seleccionar...</option>
+                      <option value="">Seleccionar…</option>
                       <option value="50k-150k">$50.000 - $150.000</option>
                       <option value="150k-500k">$150.000 - $500.000</option>
                       <option value="500k-1m">$500.000 - $1.000.000</option>
@@ -294,7 +291,7 @@ export default function ProyectosContent() {
                       onChange={handleChange}
                       rows={3}
                       className={`w-full bg-white/5 border ${errors.requirements ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors resize-none`}
-                      placeholder="Cuéntanos sobre tu proyecto..."
+                      placeholder="Cuéntanos sobre tu proyecto…"
                     />
                     {errors.requirements && <p className="text-red-500 text-xs mt-1">{errors.requirements}</p>}
                   </div>
@@ -305,7 +302,7 @@ export default function ProyectosContent() {
                     className="w-full brutal-btn flex items-center justify-center space-x-2 disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      <span>Enviando...</span>
+                      <span>Enviando…</span>
                     ) : (
                       <>
                         <Send size={18} />
@@ -367,7 +364,7 @@ export default function ProyectosContent() {
       </section>
 
       {/* C. METHODOLOGY SECTION */}
-      <section className="py-24 bg-brutal-black border-t border-white/5">
+      <section className="py-16 md:py-24 bg-brutal-black border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-12">
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
@@ -405,7 +402,7 @@ export default function ProyectosContent() {
       </section>
 
       {/* D. TARGET AUDIENCE SECTION */}
-      <section className="py-24 bg-white/5">
+      <section className="py-14 md:py-20 bg-white/5">
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-10">
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
@@ -455,14 +452,6 @@ export default function ProyectosContent() {
         </div>
       </section>
 
-      {/* Footer simple */}
-      <footer className="py-8 border-t border-white/10 bg-brutal-black">
-        <div className="max-w-7xl mx-auto px-4 text-center text-white/40 text-sm">
-          <p className="font-display uppercase tracking-widest">
-            AM Performance © 2026
-          </p>
-        </div>
-      </footer>
       {projectSuccessData && (
         <SuccessModal
           isOpen={!!projectSuccessData}

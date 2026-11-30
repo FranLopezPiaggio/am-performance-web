@@ -21,7 +21,7 @@
   }
 
   .brutal-btn {
-    @apply px-8 py-4 bg-neon-green text-brutal-black font-bold uppercase tracking-widest text-sm transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
+    @apply px-8 py-4 bg-neon-green text-brutal-black font-bold uppercase tracking-widest text-sm transition-[transform,box-shadow] duration-200 ease-out hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
 
     /* Define el estado hover con CSS anidado */
     &:hover {
@@ -35,7 +35,7 @@
   }
 
   .brutal-btn-strong {
-    @apply px-8 py-4 bg-neon-green text-brutal-black font-bold uppercase tracking-widest text-sm transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
+    @apply px-8 py-4 bg-neon-green text-brutal-black font-bold uppercase tracking-widest text-sm transition-[transform,box-shadow] duration-200 ease-out hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
 
     &:hover {
       box-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 0.5);
@@ -47,7 +47,7 @@
   }
 
   .brutal-btn-outline {
-    @apply px-8 py-4 bg-transparent border-2 border-white text-white font-bold uppercase tracking-widest text-sm transition-all;
+    @apply px-8 py-4 bg-transparent border-2 border-white text-white font-bold uppercase tracking-widest text-sm transition-colors duration-200;
     
     &:hover {
       @apply bg-white text-brutal-black;
