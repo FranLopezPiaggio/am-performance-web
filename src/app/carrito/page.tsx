@@ -82,6 +82,7 @@ export default function CartPage() {
   } = useCart();
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [idempotencyKey, setIdempotencyKey] = useState<string | null>(null);
   const [orderSuccessData, setOrderSuccessData] = useState<{
     orderNumber: string;
     customerName: string;
@@ -130,6 +131,8 @@ export default function CartPage() {
   const handleCheckout = async () => {
     if (!validateForm()) return;
 
+    const key = idempotencyKey ?? crypto.randomUUID();
+    setIdempotencyKey(key);
     setLoading(true);
     setSubmitError(null);
 
@@ -147,8 +150,11 @@ export default function CartPage() {
           customerInfo: form,
           cartItems: cart.map((item) => ({
             product_id: item.id,
+            variant_id: item.variantId,
             quantity: item.quantity,
           })),
+          paymentMethod: "whatsapp",
+          idempotencyKey: key,
         }),
       });
 
@@ -165,10 +171,18 @@ export default function CartPage() {
       localStorage.setItem(
         "orderConfirmation",
         JSON.stringify({
+          orderId: data.orderId,
           customerInfo: form,
           orderNumber: data.orderNumber,
-          items: data.items,
+          items: data.items.map((item: { name: string; unitPrice: number; quantity: number }, index: number) => ({
+            id: String(index),
+            name: item.name,
+            price: item.unitPrice,
+            quantity: item.quantity,
+          })),
           total: data.total,
+          paymentMethod: "whatsapp",
+          paymentExpiresAt: data.paymentExpiresAt,
         }),
       );
 
@@ -182,6 +196,7 @@ export default function CartPage() {
         customerName: form.nombre,
         whatsappUrl: url,
       });
+      setIdempotencyKey(null);
       setLoading(false);
     } catch (e) {
       setSubmitError(

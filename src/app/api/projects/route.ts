@@ -40,6 +40,7 @@ export async function POST(req: Request) {
     }
     const parsed = createProjectLeadSchema.parse(body);
     const { customerInfo } = parsed;
+    const squareMeters = customerInfo.squareMeters ? Number(customerInfo.squareMeters) : 0;
 
     const supabase = createAdminClient();
 
@@ -68,9 +69,7 @@ export async function POST(req: Request) {
       .insert({
         lead_id: lead.id,
         address: `${customerInfo.address}, ${customerInfo.city}`,
-        square_meters: customerInfo.squareMeters
-          ? parseInt(customerInfo.squareMeters, 10)
-          : 0,
+        square_meters: squareMeters,
         gym_type: customerInfo.gymStyle,
         budget_range: customerInfo.budget,
         additional_notes: customerInfo.requirements || null,
@@ -86,9 +85,7 @@ export async function POST(req: Request) {
       lead_id: consultation.id,
       budget_range: customerInfo.budget,
       gym_type: customerInfo.gymStyle,
-      square_meters: customerInfo.squareMeters
-        ? parseInt(customerInfo.squareMeters, 10)
-        : 0,
+      square_meters: squareMeters,
     });
 
     return NextResponse.json({ success: true, recordId: consultation.id });

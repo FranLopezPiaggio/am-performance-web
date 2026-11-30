@@ -45,8 +45,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Conoce nuestro Showroom',
     subtitle: 'Visita nuestro showroom y conoce nuestros productos en persona.',
     image: '/img/crossfit-equip.jpg',
-    cta: 'Ver Catálogo',
-    link: '/catalogo',
+    cta: 'Ver Showroom',
+    link: '/showroom',
     layout: 'full'
   },
   {

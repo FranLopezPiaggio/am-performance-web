@@ -290,6 +290,7 @@ export default function ProductDetailPage() {
     addToCart(
       {
         id: product.id,
+        variantId: selectedVariant?.id,
         name: product.name,
         price: selectedVariant?.price ?? 0,
         image: getProductImage(

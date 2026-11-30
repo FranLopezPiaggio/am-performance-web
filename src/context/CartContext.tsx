@@ -5,6 +5,7 @@ import { trackProductAddedToCart } from '@/lib/analytics/events';
 
 export interface CartItem {
   id: string;
+  variantId?: string;
   name: string;
   price: number;
   image: string;
@@ -28,6 +29,7 @@ type ProductImage = string | NextStaticImage;
 // Base product fields (without quantity)
 interface BaseProduct {
   id: string;
+  variantId?: string;
   name: string;
   price: number;
   image: ProductImage;
@@ -109,9 +111,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         );
       }
       // AMP-023: Include delivery fields
-      return [...prevCart, { 
-        ...product, 
-        image: imageString, 
+      return [...prevCart, {
+        ...product,
+        image: imageString,
         quantity,
         immediatelyAvailable: product.immediatelyAvailable ?? true,
         delivery_lead_days: product.delivery_lead_days ?? null,

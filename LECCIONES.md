@@ -56,3 +56,15 @@
 - Toda claim de marketing editable vive en `site_content`; RLS solo SELECT y writes por service_role desde el admin. Nunca exponer writes públicos.
 - `revalidateTag(tag, 'max')` en Next 16 (firma de dos argumentos).
 - Gates de este repo: tests ~70s y build ~3min en frío; usar timeouts amplios antes de concluir que algo se colgó.
+
+## 2026-11-30 · fixes-flujos-criticos · lección
+
+**Qué pasó:** Se arreglaron los tres flujos: slide del hero → `/showroom`, errores del form de proyectos visibles, validación de metros cuadrados, payload de `/gracias` con `orderId`/`price` reales y WhatsApp de seguimiento al número del negocio; se agregaron idempotencia, preferencia de MP antes de grabar la orden, `variant_id` en el carrito y fail-open del rate limit; y E2E de los tres flujos con API mockeada. Un test nuevo detectó que el preprocess de zod convertía `"grande"` en `undefined` y lo aceptaba como campo opcional.
+
+**Por qué:** Normalizar antes de validar puede destruir la evidencia de que el input era inválido. El contrato entre `localStorage` y la página que lo lee se había roto silenciosamente (`orderId` vs `orderNumber`, `price` vs `unitPrice`), y el tercer argumento de `getWhatsAppUrlSafe` es el destinatario, no el remitente.
+
+**Regla nueva:**
+- En zod, validar formato primero y normalizar después: nunca convertir texto inválido en `undefined` dentro de `preprocess`.
+- Contratos de `localStorage` compartidos: una sola interfaz tipada, no shapes duplicados por componente.
+- `getWhatsAppUrlSafe(msg, fallback, phone?)`: el tercer arg es el destinatario; nunca pasar el teléfono del cliente.
+- E2E de flujos críticos con la API mockeada; `npx playwright test --list` valida sintaxis sin levantar servidor.

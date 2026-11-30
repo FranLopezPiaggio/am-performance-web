@@ -103,7 +103,13 @@ export async function checkRateLimit(
   limiter: Ratelimit
 ): Promise<NextResponse | null> {
   const ip = getClientIp(request);
-  const { success, limit, remaining, reset } = await limiter.limit(ip);
+  let result: Awaited<ReturnType<Ratelimit['limit']>>;
+  try {
+    result = await limiter.limit(ip);
+  } catch {
+    return null;
+  }
+  const { success, limit, remaining, reset } = result;
 
   if (!success) {
     return NextResponse.json(

@@ -5,9 +5,10 @@ import type { Category } from '@/types/database';
 
 import Strengh from '@/assets/dumbells.jpg'
 import Machine from '@/assets/machine-inside.jpg'
+import Cardio from '@/assets/ropes.jpg'
 
 const categoryConfig: Record<string, { image: StaticImageData; gridArea: string }> = {
-  cardio: { image: Strengh, gridArea: 'md:col-span-2 md:row-span-2' },
+  cardio: { image: Cardio, gridArea: 'md:col-span-2 md:row-span-2' },
   maquinas: { image: Machine, gridArea: 'md:col-span-1 md:row-span-1' },
   "peso-libre": { image: Strengh, gridArea: 'md:col-span-1 md:row-span-1' },
   "bancos y soportes": { image: Machine, gridArea: 'md:col-span-2 md:row-span-1' },

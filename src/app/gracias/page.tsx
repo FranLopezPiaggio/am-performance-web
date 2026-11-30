@@ -110,7 +110,7 @@ export default function GraciasPage() {
     if (!phone) return;
 
     const message = `¡Hola! ${customer.nombre}, tu pedido #${orderData?.orderId} está siendo procesado. ¿Hay algo en lo que pueda ayudarte?`;
-    window.open(getWhatsAppUrlSafe(message, message, customer.telefono), '_blank');
+    window.open(getWhatsAppUrlSafe(message, message), '_blank');
   };
 
   return (
@@ -280,7 +280,7 @@ export default function GraciasPage() {
                 ¡Pedido Enviado!
               </h1>
               <p className="text-white/50 uppercase tracking-widest text-sm">
-                Tu mensaje fue enviado por WhatsApp
+                Tu pedido fue registrado
               </p>
             </div>
 

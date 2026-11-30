@@ -22,16 +22,43 @@ export async function POST(req: Request) {
     const body = await req.json();
     const parsed = createOrderSchema.parse(body);
     const { customerInfo, cartItems, paymentMethod } = parsed;
-
     const supabase = createAdminClient();
 
-    // ── Resolve variants from DB (by product_id) ─────────────────────
+    const orderNumber = parsed.idempotencyKey
+      ? `ORD-${parsed.idempotencyKey.replace(/-/g, '').slice(0, 10).toUpperCase()}`
+      : `ORD-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+
+    const { data: existingOrder } = await supabase.from('orders')
+      .select('id, order_number, total')
+      .eq('order_number', orderNumber)
+      .maybeSingle();
+
+    if (existingOrder) {
+      const { data: existingItems } = await supabase.from('order_items')
+        .select('snapshot_product_name, snapshot_variant_name, snapshot_price, quantity, total')
+        .eq('order_id', existingOrder.id);
+      return NextResponse.json({
+        orderId: existingOrder.id,
+        orderNumber: existingOrder.order_number,
+        items: (existingItems ?? []).map((item) => ({
+          name: item.snapshot_product_name,
+          variantName: item.snapshot_variant_name,
+          quantity: item.quantity,
+          unitPrice: Number(item.snapshot_price),
+          total: Number(item.total),
+        })),
+        total: Number(existingOrder.total),
+      });
+    }
+
+    const byVariant = cartItems.every(i => i.variant_id);
     const productIds = cartItems.map(i => i.product_id);
-    const { data: allVariants, error: variantsError } = await supabase
-      .from('product_variants')
-      .select('id, product_id, price, variant_name, sku, stock, products!inner(name)')
-      .in('product_id', productIds)
-      .eq('is_active', true);
+    const variantIds = cartItems.map(i => i.variant_id).filter(Boolean);
+    const select = 'id, product_id, price, variant_name, sku, stock, products!inner(name)';
+
+    const { data: allVariants, error: variantsError } = byVariant
+      ? await supabase.from('product_variants').select(select).in('id', variantIds).eq('is_active', true)
+      : await supabase.from('product_variants').select(select).in('product_id', productIds).eq('is_active', true);
 
     if (variantsError) throw variantsError;
 
@@ -42,17 +69,14 @@ export async function POST(req: Request) {
       );
     }
 
-    // Deduplicate: first active variant per product
     const variantsMap = new Map<string, typeof allVariants[0]>();
     for (const v of allVariants) {
-      if (!variantsMap.has(v.product_id)) {
-        variantsMap.set(v.product_id, v);
-      }
+      const key = byVariant ? v.id : v.product_id;
+      if (!variantsMap.has(key)) variantsMap.set(key, v);
     }
     const variants = Array.from(variantsMap.values());
 
-    // Build resolved items from DB data
-    const cartQuantity = new Map(cartItems.map(i => [i.product_id, i.quantity]));
+    const cartQuantity = new Map(cartItems.map(i => [byVariant ? i.variant_id! : i.product_id, i.quantity]));
     const resolvedItems = variants.map(v => {
       const p = (v.products as unknown as { name: string }[])[0];
       return {
@@ -62,7 +86,7 @@ export async function POST(req: Request) {
         variant_name: v.variant_name,
         sku: v.sku,
         unit_price: Number(v.price),
-        quantity: cartQuantity.get(v.product_id)!,
+        quantity: cartQuantity.get(byVariant ? v.id : v.product_id)!,
         stock: v.stock,
       };
     });
@@ -151,7 +175,28 @@ export async function POST(req: Request) {
     }
 
     // ── Order ─────────────────────────────────────────────────────────
-    const orderNumber = `ORD-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    let paymentUrl: string | undefined;
+    if (paymentMethod === 'mercadopago') {
+      const preference = new Preference(mpClient);
+      const mpResponse = await preference.create({
+        body: {
+          items: resolvedItems.map(i => ({
+            id: i.variant_id,
+            title: `${i.product_name} - ${i.variant_name}`,
+            unit_price: i.unit_price,
+            quantity: i.quantity,
+            currency_id: 'ARS',
+          })),
+          back_urls: {
+            success: `${process.env.APP_URL}/pago-exitoso`,
+            failure: `${process.env.APP_URL}/pago-fallido`,
+            pending: `${process.env.APP_URL}/pago-fallido`,
+          },
+          auto_return: 'approved',
+        },
+      });
+      paymentUrl = mpResponse.init_point;
+    }
 
     const { data: order, error: orderError } = await supabase.from('orders')
       .insert({
@@ -213,32 +258,8 @@ export async function POST(req: Request) {
       orderNumber,
       items,
       total,
+      paymentUrl,
     };
-
-    if (paymentMethod === 'mercadopago') {
-      const preference = new Preference(mpClient);
-      const mpItems = resolvedItems.map(i => ({
-        id: i.variant_id,
-        title: `${i.product_name} - ${i.variant_name}`,
-        unit_price: i.unit_price,
-        quantity: i.quantity,
-        currency_id: 'ARS',
-      }));
-
-      const mpResponse = await preference.create({
-        body: {
-          items: mpItems,
-          back_urls: {
-            success: `${process.env.APP_URL}/pago-exitoso`,
-            failure: `${process.env.APP_URL}/pago-fallido`,
-            pending: `${process.env.APP_URL}/pago-fallido`,
-          },
-          auto_return: 'approved',
-        },
-      });
-
-      response.paymentUrl = mpResponse.init_point;
-    }
 
     if (paymentMethod === 'transfer') {
       const expiresAt = new Date();

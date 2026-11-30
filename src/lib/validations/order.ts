@@ -10,6 +10,7 @@ export const customerFormSchema = z.object({
 
 export const cartItemSchema = z.object({
     product_id: z.string().min(1, "El ID del producto es requerido."),
+    variant_id: z.string().optional(),
     quantity: z.number().min(1, "La cantidad debe ser mayor a 0."),
 });
 
@@ -17,6 +18,7 @@ export const createOrderSchema = z.object({
     customerInfo: customerFormSchema,
     cartItems: z.array(cartItemSchema).min(1, "El carrito no puede estar vacío."),
     paymentMethod: z.enum(['whatsapp', 'mercadopago', 'transfer']).default('whatsapp'),
+    idempotencyKey: z.string().min(8).max(64).optional(),
 });
 
 export type CustomerFormValues = z.infer<typeof customerFormSchema>;

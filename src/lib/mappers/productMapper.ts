@@ -4,6 +4,7 @@ import { getProductImage } from '@/lib/utils/images';
 
 export interface ProductCardData {
   id: string;
+  variantId?: string;
   slug: string;
   name: string;
   price: number;
@@ -35,6 +36,7 @@ export function mapProductToCard(product: ProductWithVariants): ProductCardData 
 
   return {
     id: product.id,
+    variantId: firstVariant?.id,
     slug: product.slug,
     name: product.name,
     price,

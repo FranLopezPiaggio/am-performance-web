@@ -24,6 +24,7 @@ export default function ProyectosContent() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ProjectFormValues, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [projectSuccessData, setProjectSuccessData] = useState<{
     name: string;
     whatsappUrl: string;
@@ -43,6 +44,7 @@ export default function ProyectosContent() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
 
     try {
       projectFormSchema.parse(formData);
@@ -86,8 +88,11 @@ export default function ProyectosContent() {
         setIsSubmitting(false);
         return;
       }
-    } catch {
-      // Error de conexión silencioso
+      throw new Error(result.error || 'No se pudo enviar la consulta. Intentá de nuevo.');
+    } catch (error) {
+      setSubmitError(
+        error instanceof Error ? error.message : 'No se pudo enviar la consulta. Intentá de nuevo.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -236,7 +241,7 @@ export default function ProyectosContent() {
                         value={formData.squareMeters || ''}
                         onChange={handleChange}
                         className={`w-full bg-white/5 border ${errors.squareMeters ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors`}
-                        placeholder="ej. 100m²"
+                        placeholder="ej. 100"
                       />
                       {errors.squareMeters && <p className="text-red-500 text-xs mt-1">{errors.squareMeters}</p>}
                     </div>
@@ -310,6 +315,11 @@ export default function ProyectosContent() {
                       </>
                     )}
                   </button>
+                  {submitError && (
+                    <p role="alert" className="text-red-400 text-xs uppercase tracking-widest text-center">
+                      {submitError}
+                    </p>
+                  )}
                 </form>
             </motion.div>
           </div>

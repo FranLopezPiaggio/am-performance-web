@@ -50,4 +50,13 @@ describe('projectFormSchema', () => {
     const withOptional = { ...validData, squareMeters: '50', requirements: 'Equipo completo' };
     expect(projectFormSchema.safeParse(withOptional).success).toBe(true);
   });
+
+  it('strips units from squareMeters', () => {
+    expect(projectFormSchema.safeParse({ ...validData, squareMeters: '100m²' }).success).toBe(true);
+  });
+
+  it('rejects non-numeric and out-of-range squareMeters', () => {
+    expect(projectFormSchema.safeParse({ ...validData, squareMeters: 'grande' }).success).toBe(false);
+    expect(projectFormSchema.safeParse({ ...validData, squareMeters: '1500' }).success).toBe(false);
+  });
 });
