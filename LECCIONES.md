@@ -22,3 +22,14 @@
 - Todo `href="#..."` debe tener su `id` correspondiente en el mismo árbol; verificar con grep antes de cerrar.
 - Dos páginas distintas no pueden compartir el mismo patrón de cabezal ni el mismo espaciado: alternar anclaje y ritmo.
 - `make gates` no existe en el Makefile de este repo: correr `npm run lint && npm test && npm run build`.
+
+## 2026-11-30 · quitar-planos-3d · lección
+
+**Qué pasó:** Al pedir que se quitara el contenido sobre planos 3D, había cuatro referencias en un mismo archivo: un beneficio ya comentado por el usuario, el bloque destacado de la sección de valor, su descripción con "planos arquitectónicos" y el paso 02 del proceso. Se eliminaron las cuatro; el bloque destacado se rellenó promoviendo "Asesoría Experta" para no dejar un hueco en el layout asimétrico, y se sacó el import `Ruler` que quedó sin uso.
+
+**Por qué:** Una claim de producto rara vez vive en un solo sitio: se repite en la hero, en la grilla de beneficios y en el paso del proceso. Borrar solo la ocurrencia visible deja contradicciones internas y, si el bloque comentado queda, el texto vuelve a aparecer en la próxima edición.
+
+**Regla nueva:**
+- Al quitar una claim, buscar con grep todas sus formas (incluido JSX comentado y sinónimos) antes de editar.
+- Si la claim sostenía un bloque destacado, promover el siguiente ítem en vez de dejar un hueco visual.
+- Respetar las ediciones sin commitear del usuario: incorporarlas al cambio en curso, no revertirlas.

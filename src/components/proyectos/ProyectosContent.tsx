@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Ruler, Users, Package, ArrowRight, Check, Settings } from 'lucide-react';
+import { Send, Users, Package, ArrowRight, Check, Settings } from 'lucide-react';
 import { z } from 'zod';
 import { projectFormSchema, ProjectFormValues } from '@/lib/validations/projects';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
@@ -124,10 +124,6 @@ export default function ProyectosContent() {
                 Consulta gratuita sin compromiso.
               </p>
               <div className="flex flex-wrap gap-4">
-                <div className="flex items-center space-x-2 text-white/60">
-                  <Check className="text-neon-green" size={20} />
-                  <span>Planos 3D</span>
-                </div>
                 <div className="flex items-center space-x-2 text-white/60">
                   <Check className="text-neon-green" size={20} />
                   <span>Asesoría Experta</span>
@@ -337,21 +333,16 @@ export default function ProyectosContent() {
           <div className="grid md:grid-cols-5 gap-12 md:gap-16">
             <div className="md:col-span-3">
               <h3 className="flex items-center gap-3 text-3xl md:text-5xl font-display uppercase tracking-tighter mb-5">
-                <Ruler className="text-neon-green shrink-0" size={32} />
-                Planos 3D
+                <Users className="text-neon-green shrink-0" size={32} />
+                Asesoría Experta
               </h3>
               <p className="text-white/60 text-lg leading-relaxed max-w-lg">
-                Visualizá tu espacio antes de construir. Planos arquitectónicos detallados con renderizados profesionales.
+                Ingenieros y especialistas en equipamiento te guían en cada decisión para optimizar tu inversión.
               </p>
             </div>
 
             <div className="md:col-span-2 divide-y divide-white/10 border-t border-white/10 md:border-t-0">
               {[
-                {
-                  icon: Users,
-                  title: 'Asesoría Experta',
-                  description: 'Ingenieros y especialistas en equipamiento te guían en cada decisión para optimizar tu inversión.'
-                },
                 {
                   icon: Package,
                   title: 'Equipamiento Premium',
@@ -393,7 +384,7 @@ export default function ProyectosContent() {
           <div className="grid md:grid-cols-5 gap-8">
             {[
               { step: '01', title: 'Consulta', desc: 'Evaluamos tus necesidades y presupuesto' },
-              { step: '02', title: 'Diseño', desc: 'Creamos planos 3D personalizados' },
+              { step: '02', title: 'Diseño', desc: 'Diseñamos la distribución de tu espacio' },
               { step: '03', title: 'Cotización', desc: 'Te presentamos el presupuesto detallado' },
               { step: '04', title: 'Ejecución', desc: 'Instalación y puesta en marcha' },
               { step: '05', title: 'Mantenimiento', desc: 'Atención Post-Venta' }
