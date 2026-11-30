@@ -16,7 +16,7 @@ export default function ShowroomGallery() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
-            Equipamiento en persona
+            Conoce nuestros productos en persona
           </h2>
         </motion.div>
 
