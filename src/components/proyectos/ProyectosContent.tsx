@@ -145,10 +145,11 @@ export default function ProyectosContent() {
 
             {/* Contact Form */}
             <motion.div
+              id="contacto"
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="bg-white/5 border border-white/10 p-8"
+              className="bg-white/5 border border-white/10 p-8 scroll-mt-28"
             >
               <form onSubmit={handleSubmit} className="space-y-6">
                   <input ref={websiteRef} name="website" type="text" tabIndex={-1} autoComplete="off" style={{ display: 'none' }} />
@@ -323,63 +324,54 @@ export default function ProyectosContent() {
         </div>
       </section>
 
-      {/* B. VALUE PROPOSITION CARDS */}
-      <section className="py-24 bg-brutal-black">
+      {/* B. VALUE PROPOSITION */}
+      <section className="py-20 md:py-24 bg-brutal-black border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
+          <div className="border-b border-white/10 pb-6 mb-12">
+            <span className="block w-8 h-1 bg-neon-green mb-6" />
+            <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter leading-none">
               Todo lo que necesitás
             </h2>
-          </motion.div>
+          </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Ruler,
-                title: 'Planos 3D',
-                description: 'Visualizá tu espacio antes de construir. Planos arquitectónicos detallados con renderizados profesionales.'
-              },
-              {
-                icon: Users,
-                title: 'Asesoría Experta',
-                description: 'Ingenieros y especialistas en equipamiento te guían en cada decisión para optimizar tu inversión.'
-              },
-              {
-                icon: Package,
-                title: 'Equipamiento Premium',
-                description: 'Acceso directo a marcas profesionales con garantía oficial y servicio técnico especializado.'
-              },
-              {
-                icon: Settings,
-                title: 'Atención Post-Venta',
-                description: 'Asesoramiento y soporte técnico para que tu gimnasio funcione a la perfección.'
-              }
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -10 }}
-                className={`group bg-white/5 border border-white/10 p-8 hover:border-white/30 transition-all ${index === 0 || index === 3 ? 'md:col-span-2' : ''}`}
-              >
-                <div className="w-16 h-16 bg-neon-green/10 flex items-center justify-center mb-6 group-hover:bg-neon-green/20 transition-colors">
-                  <item.icon className="text-neon-green" size={32} />
+          <div className="grid md:grid-cols-5 gap-12 md:gap-16">
+            <div className="md:col-span-3">
+              <h3 className="flex items-center gap-3 text-3xl md:text-5xl font-display uppercase tracking-tighter mb-5">
+                <Ruler className="text-neon-green shrink-0" size={32} />
+                Planos 3D
+              </h3>
+              <p className="text-white/60 text-lg leading-relaxed max-w-lg">
+                Visualizá tu espacio antes de construir. Planos arquitectónicos detallados con renderizados profesionales.
+              </p>
+            </div>
+
+            <div className="md:col-span-2 divide-y divide-white/10 border-t border-white/10 md:border-t-0">
+              {[
+                {
+                  icon: Users,
+                  title: 'Asesoría Experta',
+                  description: 'Ingenieros y especialistas en equipamiento te guían en cada decisión para optimizar tu inversión.'
+                },
+                {
+                  icon: Package,
+                  title: 'Equipamiento Premium',
+                  description: 'Acceso directo a marcas profesionales con garantía oficial y servicio técnico especializado.'
+                },
+                {
+                  icon: Settings,
+                  title: 'Atención Post-Venta',
+                  description: 'Asesoramiento y soporte técnico para que tu gimnasio funcione a la perfección.'
+                }
+              ].map((item) => (
+                <div key={item.title} className="py-6 first:pt-0 last:pb-0">
+                  <h3 className="flex items-center gap-3 text-lg font-display uppercase tracking-widest mb-2">
+                    <item.icon className="text-neon-green shrink-0" size={20} />
+                    {item.title}
+                  </h3>
+                  <p className="text-white/60 text-sm leading-relaxed">{item.description}</p>
                 </div>
-                <h3 className="text-xl font-display uppercase tracking-widest mb-4">
-                  {item.title}
-                </h3>
-                <p className="text-white/60 leading-relaxed">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -391,7 +383,7 @@ export default function ProyectosContent() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="mb-12"
           >
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
               Cómo Trabajamos
@@ -441,14 +433,14 @@ export default function ProyectosContent() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="mb-10"
           >
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
               Dirigido a Emprendedores
             </h2>
           </motion.div>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-start gap-4">
             {[
               'Gimnasios Comerciales',
               'Cadenas de Gimnasios',
@@ -479,7 +471,7 @@ export default function ProyectosContent() {
         <div style={{ backgroundImage: `url(${Machine})` }} className="absolute inset-0 bg-cover bg-center grayscale opacity-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-brutal-black via-brutal-black/80 to-brutal-black/60" />
 
-        <div className="relative max-w-4xl mx-auto px-4 text-center">
+        <div className="relative max-w-4xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -488,7 +480,7 @@ export default function ProyectosContent() {
             <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter mb-6">
               ¿Listo para construir tu <span className="text-neon-green">sueño</span>?
             </h2>
-            <p className="text-xl text-white/60 mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-white/60 mb-10 max-w-2xl">
               No importa si empezás en tu garage o si pensás en grande.
               Te acompañamos en cada paso.
             </p>

@@ -11,3 +11,14 @@
 - Al usar `<video>` en React: `src` explícito SIEMPRE, y `muted` por ref en `useEffect` (quirk de hidratación).
 - Debug de media: fondo de color distintivo (azul) detrás del elemento — si se ve el color, el media no está cargando.
 - Los assets referenciados por constants deben existir en disco: verificar con un script (glob) antes de commitear.
+
+## 2026-11-30 · anti-slop-critical · lección
+
+**Qué pasó:** Auditoría Hallmark/no-ai-slop encontró 3 fallos critical en `/proyectos` y `/showroom`: el mismo esqueleto en ambas páginas (hero → cabezal centrado → grilla de features → CTA centrado), la grilla de 3 columnas con parche `col-span-2`, y un CTA final con `href="#contacto"` apuntando a un `id` que no existía en el DOM. Se corrigió con layouts asimétricos distintos por página (proyectos = documento con cabezales a la izquierda y lista tipográfica; showroom = cabezales anclados a la derecha), iconos inline en vez de tiles, y ancla real con `scroll-mt-28`.
+
+**Por qué:** El ancla rota no falla ruidosamente: el click ocurre, no pasa nada, y ningún test unitario lo cubre. La simetría es el fingerprint estructural más fuerte de una página generada: dos secciones con el mismo `text-center mb-16` y `py-24` se leen como la misma página con el copy cambiado, aunque el color y la tipografía estén bien.
+
+**Regla nueva:**
+- Todo `href="#..."` debe tener su `id` correspondiente en el mismo árbol; verificar con grep antes de cerrar.
+- Dos páginas distintas no pueden compartir el mismo patrón de cabezal ni el mismo espaciado: alternar anclaje y ritmo.
+- `make gates` no existe en el Makefile de este repo: correr `npm run lint && npm test && npm run build`.

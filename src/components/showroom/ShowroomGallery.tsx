@@ -7,15 +7,15 @@ import { useShowroomImages } from './useShowroomImages';
 export default function ShowroomGallery() {
   const { gallery } = useShowroomImages();
   return (
-    <section className="py-24 bg-brutal-black">
+    <section className="py-16 md:py-28 bg-brutal-black">
       <div className="max-w-7xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-right mb-12 border-b border-white/10 pb-6"
         >
-          <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
+          <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter leading-none ml-auto max-w-3xl">
             Conoce nuestros productos en persona
           </h2>
         </motion.div>

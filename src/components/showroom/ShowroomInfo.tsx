@@ -14,23 +14,23 @@ export default function ShowroomInfo() {
   return (
     <>
       {/* Información del Local */}
-      <section className="py-24 bg-brutal-black relative overflow-hidden">
+      <section className="py-20 md:py-28 bg-brutal-black relative overflow-hidden">
         <div
           style={{ backgroundImage: `url(${info})` }}
           className="absolute inset-0 bg-cover bg-center grayscale opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brutal-black via-brutal-black/80 to-brutal-black/60" />
 
-        <div className="relative max-w-4xl mx-auto px-4 text-center">
+        <div className="relative max-w-6xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="pt-20"
+            className="flex flex-col items-end pt-20"
           >
-            <div className="inline-block bg-neon-green/10 border border-neon-green p-8 brutal-shadow mb-8">
-              <h2 className="flex items-center justify-center gap-3 text-2xl md:text-3xl font-display uppercase tracking-tighter mb-4">
-                <MapPin className="text-neon-green shrink-0" size={28} />
+            <div className="w-full md:w-auto md:max-w-md bg-brutal-black/80 border border-neon-green p-8 brutal-shadow mb-8 text-left">
+              <h2 className="flex items-start gap-3 text-2xl md:text-3xl font-display uppercase tracking-tighter mb-4">
+                <MapPin className="text-neon-green shrink-0 mt-1" size={28} />
                 {CONTACT.address}
               </h2>
               <p className="text-white/60 text-lg mb-6">
@@ -47,7 +47,7 @@ export default function ShowroomInfo() {
               </a>
             </div>
 
-            <div className="mt-8">
+            <div className="mt-8 w-full md:w-2/3">
               <ShowroomMap />
             </div>
           </motion.div>
