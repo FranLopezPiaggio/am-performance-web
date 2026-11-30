@@ -146,7 +146,7 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
         ) : (
           <>
             {media}
-            <div className="absolute inset-0 bg-black/60" />
+            <div className="absolute inset-0 bg-brutal-black/60" />
             <div className="relative h-full max-w-7xl mx-auto px-4 flex flex-col justify-center items-start">
               {textBlock}
             </div>

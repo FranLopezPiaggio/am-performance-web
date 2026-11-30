@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 interface SplitSectionProps {
@@ -32,12 +31,7 @@ export default function SplitSection({
       </div>
 
       <div className={`flex items-center ${reverse ? 'md:order-1' : ''}`}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="w-full max-w-xl px-8 md:px-16 py-16"
-        >
+        <div className="w-full max-w-xl px-8 md:px-16 py-16">
           {eyebrow && (
             <p className="text-neon-green font-bold uppercase tracking-[0.3em] text-sm mb-4">
               {eyebrow}
@@ -47,7 +41,7 @@ export default function SplitSection({
             {title}
           </h2>
           {children}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

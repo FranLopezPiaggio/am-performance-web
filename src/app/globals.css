@@ -5,16 +5,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --brutal-black: #0a0a0a;
-    --neon-green: #00FF00;
-    --neon-green-strong: #00FF00;
-    --green : #00CC00;
-  }
-
   body {
-    background-color: var(--brutal-black);
-    @apply text-white font-sans antialiased;
+    @apply bg-brutal-black text-white font-sans antialiased;
   }
 }
 
@@ -29,9 +21,7 @@
   }
 
   .brutal-btn {
-    @apply px-8 py-4 font-bold uppercase tracking-widest text-sm transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
-    background-color: var(--neon-green);
-    color: var(--brutal-black);
+    @apply px-8 py-4 bg-neon-green text-brutal-black font-bold uppercase tracking-widest text-sm transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
 
     /* Define el estado hover con CSS anidado */
     &:hover {
@@ -45,9 +35,7 @@
   }
 
   .brutal-btn-strong {
-    @apply px-8 py-4 font-bold uppercase tracking-widest text-sm transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
-    background-color: var(--neon-green-strong);
-    color: var(--brutal-black);
+    @apply px-8 py-4 bg-neon-green text-brutal-black font-bold uppercase tracking-widest text-sm transition-all hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-0 active:translate-y-0;
 
     &:hover {
       box-shadow: 4px 4px 0px 0px rgba(255, 255, 255, 0.5);
@@ -62,23 +50,12 @@
     @apply px-8 py-4 bg-transparent border-2 border-white text-white font-bold uppercase tracking-widest text-sm transition-all;
     
     &:hover {
-      background-color: #ffffff;
-      color: var(--brutal-black);
+      @apply bg-white text-brutal-black;
     }
   }
 }
 
-/* Animaciones usadas por Hero (fadeIn) y ShowroomStatement (marquee) */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
 }

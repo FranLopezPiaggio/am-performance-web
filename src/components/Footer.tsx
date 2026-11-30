@@ -12,8 +12,7 @@ export default function Footer() {
             <Image src="/logo/AMPerformance_Version_vertical(Positiva).png" alt="AMP-Logo" width={50} height={204} />
           </Link>
           <p className="text-white/50 max-w-md uppercase text-xs font-bold leading-loose tracking-widest">
-            Somos líderes en equipamiento de gimnasios y centros de alto rendimiento en Argentina.
-            Diseñamos y fabricamos soluciones técnicas para atletas exigentes.
+            Equipamiento para gimnasios y centros de entrenamiento. Visitá nuestro showroom en Banfield.
           </p>
         </div>
         <div>

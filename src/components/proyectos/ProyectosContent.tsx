@@ -117,11 +117,10 @@ export default function ProyectosContent() {
                 Diseño Profesional
               </p>
               <h1 className="text-5xl md:text-7xl font-display uppercase tracking-tighter leading-none mb-6">
-                Diseñamos tu <span className="text-neon-green">Santuario</span>
+                Diseñamos tu <span className="text-neon-green">gimnasio</span>
               </h1>
               <p className="text-xl text-white/70 max-w-lg mb-8">
-                Transformamos tu visión en un espacio de entrenamiento de alto rendimiento.
-                Consulta gratuita sin compromiso.
+                Contanos qué espacio querés equipar y te preparamos una cotización sin cargo.
               </p>
               <div className="flex flex-wrap gap-4">
                 <div className="flex items-center space-x-2 text-white/60">
@@ -326,7 +325,7 @@ export default function ProyectosContent() {
           <div className="border-b border-white/10 pb-6 mb-12">
             <span className="block w-8 h-1 bg-neon-green mb-6" />
             <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter leading-none">
-              Todo lo que necesitás
+              Qué incluye el servicio
             </h2>
           </div>
 
@@ -370,16 +369,11 @@ export default function ProyectosContent() {
       {/* C. METHODOLOGY SECTION */}
       <section className="py-24 bg-brutal-black border-t border-white/5">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
+          <div className="mb-12">
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
               Cómo Trabajamos
             </h2>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-5 gap-8">
             {[
@@ -389,14 +383,7 @@ export default function ProyectosContent() {
               { step: '04', title: 'Ejecución', desc: 'Instalación y puesta en marcha' },
               { step: '05', title: 'Mantenimiento', desc: 'Atención Post-Venta' }
             ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
-                className="relative"
-              >
+              <div key={index} className="relative">
                 <div className="text-8xl font-display text-white/5 absolute -top-7 -left-2">
                   {item.step}
                 </div>
@@ -411,7 +398,7 @@ export default function ProyectosContent() {
                 {index < 4 && (
                   <ArrowRight className="hidden md:block absolute top-1/2 -right-4 text-white/20" size={24} />
                 )}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -420,38 +407,25 @@ export default function ProyectosContent() {
       {/* D. TARGET AUDIENCE SECTION */}
       <section className="py-24 bg-white/5">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-10"
-          >
+          <div className="mb-10">
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
-              Dirigido a Emprendedores
+              A quién equipamos
             </h2>
-          </motion.div>
+          </div>
 
           <div className="flex flex-wrap justify-start gap-4">
             {[
               'Gimnasios Comerciales',
-              'Cadenas de Gimnasios',
               'Boxes CrossFit',
-              'Gimnasios Boutique',
               'Home Gyms',
-              'Estudios Personales',
-              'Instituciones y Clubs',
-              'Hoteles y Residencias'
-            ].map((target, index) => (
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="px-6 py-3 bg-white/5 border border-white/10 text-white/80 text-sm uppercase tracking-widest hover:bg-neon-green hover:text-brutal-black hover:border-neon-green transition-all cursor-default"
+              'Instituciones y Clubs'
+            ].map((target) => (
+              <span
+                key={target}
+                className="px-6 py-3 bg-white/5 border border-white/10 text-white/80 text-sm uppercase tracking-widest"
               >
                 {target}
-              </motion.span>
+              </span>
             ))}
           </div>
         </div>
@@ -459,21 +433,16 @@ export default function ProyectosContent() {
 
       {/* E. BOTTOM CTA */}
       <section className="py-24 bg-brutal-black relative overflow-hidden">
-        <div style={{ backgroundImage: `url(${Machine})` }} className="absolute inset-0 bg-cover bg-center grayscale opacity-10" />
+        <div style={{ backgroundImage: `url(${Machine})` }} className="absolute inset-0 bg-cover bg-center opacity-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-brutal-black via-brutal-black/80 to-brutal-black/60" />
 
         <div className="relative max-w-4xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <div>
             <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter mb-6">
-              ¿Listo para construir tu <span className="text-neon-green">sueño</span>?
+              Contanos tu proyecto
             </h2>
             <p className="text-xl text-white/60 mb-10 max-w-2xl">
-              No importa si empezás en tu garage o si pensás en grande.
-              Te acompañamos en cada paso.
+              Enviá los datos del espacio que querés equipar y te respondemos con una cotización.
             </p>
             <a
               href="#contacto"
@@ -482,7 +451,7 @@ export default function ProyectosContent() {
               <span>Solicitar Cotización</span>
               <ArrowRight size={20} />
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 

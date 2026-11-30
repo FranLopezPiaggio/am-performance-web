@@ -9,7 +9,7 @@ export default function ShowroomMap() {
         loading="lazy"
         allowFullScreen
         referrerPolicy="no-referrer-when-downgrade"
-        className="absolute inset-0 h-full w-full grayscale"
+        className="absolute inset-0 h-full w-full"
         style={{ border: 0 }}
       />
     </div>

@@ -33,3 +33,15 @@
 - Al quitar una claim, buscar con grep todas sus formas (incluido JSX comentado y sinónimos) antes de editar.
 - Si la claim sostenía un bloque destacado, promover el siguiente ítem en vez de dejar un hueco visual.
 - Respetar las ediciones sin commitear del usuario: incorporarlas al cambio en curso, no revertirlas.
+
+## 2026-11-30 · fix-major-anti-slop · lección
+
+**Qué pasó:** Se aplicaron los 10 fixes major del audit: fade-ups de scroll eliminados en todas las secciones (queda solo la entrada del hero), tiles de iconos y marquee de palabras sueltas reemplazados por listas tipográficas, `grayscale` quitado del video y las fotos del showroom, control visible de pausa agregado al video, copy genérico ("Santuario", "sueño", "líderes", "Soporte 24/7", "Calidad certificada") reemplazado por datos verificables, y tokens de color unificados en Tailwind (se borraron las variables CSS duplicadas: `--brutal-black` era `#0a0a0a` y en Tailwind `#050505`).
+
+**Por qué:** Las claims de marketing se copian entre secciones y terminan contradiciendo la config real: el showroom decía "CABA" pero `CONTACT.address` es Banfield. Los colores declarados dos veces generan dos sistemas que divergen sin que nadie lo note. Y el autoplay sin control, además de ser un tell de UI generada, falla WCAG 2.2.2.
+
+**Regla nueva:**
+- Contrastar todo copy de marketing con `CONTACT` / `SHOWROOM` antes de escribirlo; no inventar certificaciones, liderazgo, horarios ni cobertura.
+- Un solo origen de tokens: `tailwind.config.cjs`. No declarar variables CSS de color en `globals.css`.
+- Todo media con autoplay lleva botón visible de pausa/play y respeta `prefers-reduced-motion`.
+- Una sola animación de entrada (hero). El contenido below-the-fold no se anima al hacer scroll.

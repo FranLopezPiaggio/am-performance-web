@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Ruler, Package, Users, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useShowroomImages } from './useShowroomImages';
 
@@ -14,11 +14,23 @@ export default function ShowroomHero() {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const pauseTimeoutRef = useRef<number | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const playVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    void v.play().then(() => setIsPlaying(true)).catch(() => {});
+  };
+
+  const pauseVideo = () => {
+    videoRef.current?.pause();
+    setIsPlaying(false);
+  };
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v || prefersReducedMotion) return;
-    void v.play().catch(() => {});
+    void v.play().then(() => setIsPlaying(true)).catch(() => {});
     return () => v.pause();
   }, [prefersReducedMotion, video]);
 
@@ -34,7 +46,7 @@ export default function ShowroomHero() {
       const v = videoRef.current;
       if (!v) return;
       v.currentTime = 0;
-      void v.play().catch(() => {});
+      void v.play().then(() => setIsPlaying(true)).catch(() => {});
     }, PAUSE_BETWEEN_LOOPS_MS);
   };
 
@@ -55,22 +67,8 @@ export default function ShowroomHero() {
               SHOWROOM
             </h1>
             <p className="text-lg md:text-xl text-white/70 max-w-xl mb-10">
-              Visitá nuestro showroom donde podés ver en persona las máquinas y el equipamiento para gimnasios que tenemos. Conocé de cerca la calidad, los materiales y cada parte de nuestro catálogo.
+              Probá las máquinas antes de decidir. Visitá nuestro showroom en Banfield y conocé el equipamiento de nuestro catálogo.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center space-x-2 text-white/60">
-                <Ruler className="text-neon-green" size={20} />
-                <span>Calidad certificada</span>
-              </div>
-              <div className="flex items-center space-x-2 text-white/60">
-                <Package className="text-neon-green" size={20} />
-                <span>Asesoramiento técnico</span>
-              </div>
-              <div className="flex items-center space-x-2 text-white/60">
-                <Users className="text-neon-green" size={20} />
-                <span>Verificación física</span>
-              </div>
-            </div>
             <div className="mt-8">
               <Link href="/catalogo" className="brutal-btn-strong flex items-center space-x-2">
                 <span>Ver Catálogo</span>
@@ -103,9 +101,17 @@ export default function ShowroomHero() {
           playsInline
           preload="metadata"
           onEnded={handleEnded}
-          className="h-full w-full object-cover grayscale"
+          className="h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brutal-black via-brutal-black/25 to-transparent" />
+        <button
+          type="button"
+          onClick={() => (isPlaying ? pauseVideo() : playVideo())}
+          aria-label={isPlaying ? 'Pausar video' : 'Reproducir video'}
+          className="absolute bottom-4 right-4 z-10 border border-white/40 bg-brutal-black/80 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white hover:border-neon-green hover:text-neon-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-neon-green"
+        >
+          {isPlaying ? 'Pausar' : 'Reproducir'}
+        </button>
       </motion.div>
     </section>
   );

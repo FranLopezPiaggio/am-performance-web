@@ -1,4 +1,4 @@
-const items = ['Envíos a todo el país', 'Garantía Oficial', 'Pagos Seguros', 'Soporte 24/7'];
+const items = ['Envíos a todo el país', 'Garantía Oficial', 'Pagos Seguros', 'Showroom en Banfield'];
 
 export default function TrustBar() {
   return (
