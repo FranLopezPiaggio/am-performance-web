@@ -9,7 +9,6 @@ import { getWhatsAppUrl } from '@/lib/whatsapp';
 import AntesDespuesBackground from '@/components/proyectos/AntesDespuesBackground';
 import SuccessModal from '@/components/SuccessModal';
 
-const Machine = '/img/justin-fisher-cf_JUo9Ezdw-unsplash.jpg';
 
 export default function ProyectosContent() {
   const [formData, setFormData] = useState<ProjectFormValues>({
@@ -25,7 +24,6 @@ export default function ProyectosContent() {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ProjectFormValues, string>>>({});
   const videoRef = useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [projectSuccessData, setProjectSuccessData] = useState<{
@@ -108,23 +106,20 @@ export default function ProyectosContent() {
 
   return (
     <main className="min-h-screen bg-brutal-black">
-       {/* Video Background */}
-      <video
-        ref={videoRef}
-        src={'/vid/2.mp4'}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-        onError={() => {}}
-        className="absolute inset-0 h-full w-full object-cover reduced-motion:opacity-0"
-      />
-      {/* End Video Background */}
-
       {/* A. HERO SECTION WITH FORM */}
       <section className="relative pt-32 pb-24 overflow-hidden">
-        
+        {/* Video Background - fills the entire hero section */}
+        <video
+          ref={videoRef}
+          src={'/vid/2.mp4'}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          onError={() => {}}
+          className="absolute inset-0 h-full w-full object-cover motion-reduce:opacity-0"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-brutal-black via-brutal-black/90 to-brutal-black/40" />
 
         <div className="relative max-w-7xl mx-auto px-4">
@@ -388,16 +383,20 @@ export default function ProyectosContent() {
         </div>
       </section>
 
+      {/* C + E: antes/después transition effect as background */}
+      <div className="relative">
+        <AntesDespuesBackground />
+        <div className="absolute inset-0 bg-brutal-black/70" />
+
       {/* C. METHODOLOGY SECTION */}
-      <section className="py-16 md:py-24 bg-brutal-black border-t border-white/5">
+      <section className="py-16 md:py-24 border-t border-white/5 relative">
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-12">
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
               Cómo Trabajamos
             </h2>
 
-            {/* Antes/Después background behind methodology */}
-            <AntesDespuesBackground />
+
           </div>
 
           <div className="grid md:grid-cols-5 gap-8">
@@ -457,10 +456,7 @@ export default function ProyectosContent() {
       </section> */}
 
       {/* E. BOTTOM CTA */}
-      <section className="py-24 bg-brutal-black relative overflow-hidden">
-        <div style={{ backgroundImage: `url(${Machine})` }} className="absolute inset-0 bg-cover bg-center opacity-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brutal-black via-brutal-black/80 to-brutal-black/60" />
-
+      <section className="py-24 relative overflow-hidden">
         <div className="relative max-w-4xl mx-auto px-4">
           <div>
             <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter mb-6">
@@ -479,6 +475,7 @@ export default function ProyectosContent() {
           </div>
         </div>
       </section>
+      </div>
 
       {projectSuccessData && (
         <SuccessModal

@@ -12,52 +12,41 @@ const CROSSFADE_S = 3;
 export default function AntesDespuesBackground() {
   const prefersReducedMotion = useReducedMotion();
   const [showAfter, setShowAfter] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const preAfter = new Image();
     preAfter.src = DESPUES;
 
-    let settled = false;
-    const trigger = () => {
-      if (settled) return;
-      settled = true;
-      observer?.disconnect();
-      clearTimeout(timer);
-      setShowAfter(true);
-    };
-
-    // Sentinel a 100px del tope: sale del viewport cuando el usuario scrollea >100px.
-    let seenIntersecting = false;
+    // La transición se dispara cuando la sección entra en el viewport:
+    // espera TRIGGER_TIMEOUT_MS y luego inicia el crossfade.
+    let timer: ReturnType<typeof setTimeout> | undefined;
     let observer: IntersectionObserver | null = null;
-    if (sentinelRef.current) {
-      observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) {
-          seenIntersecting = true;
-          return;
-        }
-        if (seenIntersecting) trigger();
-      });
-      observer.observe(sentinelRef.current);
+    const root = rootRef.current;
+
+    if (root && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            observer?.disconnect();
+            timer = setTimeout(() => setShowAfter(true), TRIGGER_TIMEOUT_MS);
+          }
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(root);
+    } else {
+      timer = setTimeout(() => setShowAfter(true), TRIGGER_TIMEOUT_MS);
     }
-
-    const onFocusIn = (e: FocusEvent) => {
-      if ((e.target as HTMLElement).closest('form')) trigger();
-    };
-
-    const timer = setTimeout(trigger, TRIGGER_TIMEOUT_MS);
-    document.addEventListener('focusin', onFocusIn);
 
     return () => {
       observer?.disconnect();
-      document.removeEventListener('focusin', onFocusIn);
       clearTimeout(timer);
     };
   }, []);
 
   return (
-    <div className="absolute inset-0" aria-hidden="true">
-      <div ref={sentinelRef} className="absolute top-[100px] left-0 h-px w-px pointer-events-none" />
+    <div ref={rootRef} className="absolute inset-0" aria-hidden="true">
       {/* ANTES */}
       <motion.div
         initial={{ opacity: 0 }}
