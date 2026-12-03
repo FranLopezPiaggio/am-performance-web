@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ShoppingCart, Menu, X, ChevronDown, Search } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useCategoriesContext } from '@/context/CategoriesContext';
@@ -35,6 +36,26 @@ export default function Navbar() {
   const router = useRouter();
   const { user, signOut } = useAuth();
   const [isClient, setIsClient] = useState<boolean>(() => typeof window !== 'undefined');
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+  const [isOverHero, setIsOverHero] = useState(false);
+  const transparent = isHome && isOverHero && !isMenuOpen;
+
+  useEffect(() => {
+    const SCROLL_THRESHOLD = 40;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setIsOverHero(window.scrollY <= SCROLL_THRESHOLD);
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +77,13 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 bg-brutal-black border-b border-white/10 backdrop-blur-md">
+      <nav
+        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
+          transparent
+            ? 'bg-transparent border-b border-transparent backdrop-blur-none'
+            : 'bg-brutal-black border-b border-white/10 backdrop-blur-md'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <Link href="/" className="flex items-center space-x-2 ml-[-30px]">

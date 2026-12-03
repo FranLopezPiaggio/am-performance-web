@@ -210,12 +210,12 @@ export default function ProyectosContent() {
                       value={formData.address}
                       onChange={handleChange}
                       className={`w-full bg-white/5 border ${errors.address ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors`}
-                      placeholder="Calle y número"
+                      placeholder="Calle, número, ciudad, provincia"
                     />
                     {errors.address && <p className="text-red-500 text-xs mt-1">{errors.address}</p>}
                   </div>
 
-                  <div>
+                  {/* <div>
                     <label className="block text-xs uppercase tracking-widest text-white/50 mb-2">
                       Ciudad/Provincia
                     </label>
@@ -228,7 +228,7 @@ export default function ProyectosContent() {
                       placeholder="Tu ciudad/provincia"
                     />
                     {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
-                  </div>
+                  </div> */}
 
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
@@ -257,17 +257,15 @@ export default function ProyectosContent() {
                       >
                         <option value="">Seleccionar…</option>
                         <option value="commercial">Gimnasio Comercial</option>
-                        <option value="crossfit">Box CrossFit</option>
-                        <option value="boutique">Gimnasio Boutique</option>
+                        <option value="crossfit">Box Cross/Hyrox</option>
                         <option value="home">Home Gym</option>
-                        <option value="personal">Estudio Personal</option>
                         <option value="institution">Institución/Club</option>
                       </select>
                       {errors.gymStyle && <p className="text-red-500 text-xs mt-1">{errors.gymStyle}</p>}
                     </div>
                   </div>
 
-                  <div>
+                  {/* <div>
                     <label className="block text-xs uppercase tracking-widest text-white/50 mb-2">
                       Presupuesto
                     </label>
@@ -284,7 +282,7 @@ export default function ProyectosContent() {
                       <option value="1m+">$1.000.000+</option>
                     </select>
                     {errors.budget && <p className="text-red-500 text-xs mt-1">{errors.budget}</p>}
-                  </div>
+                  </div> */}
 
                   <div>
                     <label className="block text-xs uppercase tracking-widest text-white/50 mb-2">
@@ -296,7 +294,7 @@ export default function ProyectosContent() {
                       onChange={handleChange}
                       rows={3}
                       className={`w-full bg-white/5 border ${errors.requirements ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors resize-none`}
-                      placeholder="Cuéntanos sobre tu proyecto…"
+                      placeholder="Contanos sobre tu proyecto…"
                     />
                     {errors.requirements && <p className="text-red-500 text-xs mt-1">{errors.requirements}</p>}
                   </div>
@@ -412,7 +410,7 @@ export default function ProyectosContent() {
       </section>
 
       {/* D. TARGET AUDIENCE SECTION */}
-      <section className="py-14 md:py-20 bg-white/5">
+      {/* <section className="py-14 md:py-20 bg-white/5">
         <div className="max-w-7xl mx-auto px-4">
           <div className="mb-10">
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
@@ -436,7 +434,7 @@ export default function ProyectosContent() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* E. BOTTOM CTA */}
       <section className="py-24 bg-brutal-black relative overflow-hidden">

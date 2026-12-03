@@ -49,22 +49,22 @@ export const HERO_SLIDES: HeroSlide[] = [
     link: '/showroom',
     layout: 'full'
   },
-  {
-    id: 4,
-    title: 'Maquinas Lingoteras y a Disco',
-    subtitle: 'Conoce nuestras maquinas para tu espacio.',
-    image: '/img/dumbells-rack.jpg',
-    cta: 'Ver',
-    link: '/catalogo',
-    layout: 'split'
-  },
-  {
-    id: 5,
-    title: 'Asesoramiento Técnico',
-    subtitle: 'Te acompañamos en el montaje de tu gimnasio.',
-    image: '/img/ropes.jpg',
-    cta: 'Empezar Tu Proyecto',
-    link: '/proyectos',
-    layout: 'full'
-  }
+  // {
+  //   id: 4,
+  //   title: 'Maquinas Lingoteras y a Disco',
+  //   subtitle: 'Conoce nuestras maquinas para tu espacio.',
+  //   image: '/img/dumbells-rack.jpg',
+  //   cta: 'Ver',
+  //   link: '/catalogo',
+  //   layout: 'split'
+  // },
+  // {
+  //   id: 5,
+  //   title: 'Asesoramiento Técnico',
+  //   subtitle: 'Te acompañamos en el montaje de tu gimnasio.',
+  //   image: '/img/ropes.jpg',
+  //   cta: 'Empezar Tu Proyecto',
+  //   link: '/proyectos',
+  //   layout: 'full'
+  // }
 ];
