@@ -6,8 +6,9 @@ import { Send, Users, Package, ArrowRight, Check, Settings } from 'lucide-react'
 import { z } from 'zod';
 import { projectFormSchema, ProjectFormValues } from '@/lib/validations/projects';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
-import SuccessModal from '@/components/SuccessModal';
 import AntesDespuesBackground from '@/components/proyectos/AntesDespuesBackground';
+import SuccessModal from '@/components/SuccessModal';
+
 const Machine = '/img/justin-fisher-cf_JUo9Ezdw-unsplash.jpg';
 
 export default function ProyectosContent() {
@@ -23,6 +24,8 @@ export default function ProyectosContent() {
     requirements: ''
   });
   const [errors, setErrors] = useState<Partial<Record<keyof ProjectFormValues, string>>>({});
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const prefersReducedMotion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [projectSuccessData, setProjectSuccessData] = useState<{
@@ -105,9 +108,23 @@ export default function ProyectosContent() {
 
   return (
     <main className="min-h-screen bg-brutal-black">
+       {/* Video Background */}
+      <video
+        ref={videoRef}
+        src={'/vid/2.mp4'}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        onError={() => {}}
+        className="absolute inset-0 h-full w-full object-cover reduced-motion:opacity-0"
+      />
+      {/* End Video Background */}
+
       {/* A. HERO SECTION WITH FORM */}
       <section className="relative pt-32 pb-24 overflow-hidden">
-        <AntesDespuesBackground />
+        
         <div className="absolute inset-0 bg-gradient-to-r from-brutal-black via-brutal-black/90 to-brutal-black/40" />
 
         <div className="relative max-w-7xl mx-auto px-4">
@@ -378,6 +395,9 @@ export default function ProyectosContent() {
             <h2 className="text-4xl md:text-5xl font-display uppercase tracking-tighter">
               Cómo Trabajamos
             </h2>
+
+            {/* Antes/Después background behind methodology */}
+            <AntesDespuesBackground />
           </div>
 
           <div className="grid md:grid-cols-5 gap-8">

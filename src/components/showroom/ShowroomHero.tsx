@@ -101,14 +101,14 @@ export default function ShowroomHero() {
           className="h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brutal-black via-brutal-black/25 to-transparent" />
-        <button
+        {/* <button
           type="button"
           onClick={() => (isPlaying ? pauseVideo() : playVideo())}
           aria-label={isPlaying ? 'Pausar video' : 'Reproducir video'}
           className="absolute bottom-4 right-4 z-10 border border-white/40 bg-brutal-black/80 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white hover:border-neon-green hover:text-neon-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-neon-green"
         >
           {isPlaying ? 'Pausar' : 'Reproducir'}
-        </button>
+        </button> */}
       </motion.div>
     </section>
   );

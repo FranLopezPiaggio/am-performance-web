@@ -35,7 +35,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     image: '/vid/clips/video-1/poster-2.jpg',
     cta: 'Proyectos',
     link: '/proyectos',
-    video: '/vid/clips/video-1/clip-2.mp4',
+    video: '/vid/clips/hero-segments/v4-seg-1.mp4',
     poster: '/vid/clips/video-1/poster-2.jpg',
     layout: 'split',
     reverse: true
@@ -48,23 +48,5 @@ export const HERO_SLIDES: HeroSlide[] = [
     cta: 'Ver Showroom',
     link: '/showroom',
     layout: 'full'
-  },
-  // {
-  //   id: 4,
-  //   title: 'Maquinas Lingoteras y a Disco',
-  //   subtitle: 'Conoce nuestras maquinas para tu espacio.',
-  //   image: '/img/dumbells-rack.jpg',
-  //   cta: 'Ver',
-  //   link: '/catalogo',
-  //   layout: 'split'
-  // },
-  // {
-  //   id: 5,
-  //   title: 'Asesoramiento Técnico',
-  //   subtitle: 'Te acompañamos en el montaje de tu gimnasio.',
-  //   image: '/img/ropes.jpg',
-  //   cta: 'Empezar Tu Proyecto',
-  //   link: '/proyectos',
-  //   layout: 'full'
-  // }
+  }
 ];

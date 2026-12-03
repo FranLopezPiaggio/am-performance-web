@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 const ANTES = '/img/antes.jpeg';
 const DESPUES = '/img/despues.jpeg';
 
-const TRIGGER_TIMEOUT_MS = 10000;
+const TRIGGER_TIMEOUT_MS = 3000;
 const CROSSFADE_S = 3;
 
 export default function AntesDespuesBackground() {
