@@ -92,7 +92,7 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
       preload="metadata"
       poster={slide.poster}
       onError={() => setVideoFailed(true)}
-      className="absolute inset-0 h-full w-full object-cover"
+      className={`absolute inset-0 h-full w-full ${slide.vertical ? 'object-contain' : 'object-cover'}`}
     />
   ) : (
     <Image
@@ -129,13 +129,13 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
       >
         {slide.layout === 'split' ? (
           <div className="h-full grid grid-cols-1 md:grid-cols-2">
-            <div className={`relative h-[45%] md:h-auto overflow-hidden ${slide.reverse ? 'md:order-2' : ''}`}>
+            <div className={`relative h-[45%] md:h-auto overflow-hidden bg-brutal-black ${slide.reverse ? 'md:order-2' : ''}`}>
               {media}
               <div
                 className={`absolute inset-0 ${
                   slide.reverse
-                    ? 'bg-gradient-to-l from-transparent via-transparent to-brutal-black'
-                    : 'bg-gradient-to-r from-transparent via-transparent to-brutal-black'
+                    ? 'bg-gradient-to-l from-transparent via-brutal-black/40 to-brutal-black'
+                    : 'bg-gradient-to-r from-transparent via-brutal-black/40 to-brutal-black'
                 }`}
               />
             </div>

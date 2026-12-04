@@ -191,7 +191,7 @@ export default function ProyectosContent() {
                         value={formData.phone}
                         onChange={handleChange}
                         className={`w-full bg-white/5 border ${errors.phone ? 'border-red-500' : 'border-white/10'} px-4 py-3 text-white focus:border-neon-green focus:outline-none transition-colors`}
-                        placeholder="Tu teléfono"
+                        placeholder="teléfono"
                       />
                       {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
                     </div>
