@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import type { Category } from '@/types/database';
 
 import Cardio from '@/assets/ropes.jpg';
@@ -8,23 +8,23 @@ import Machine from '@/assets/machine-inside.jpg';
 import Racks from '@/assets/racks.jpg';
 import Dumbbells from '@/assets/dumbells.jpg';
 
-// Slugs reales de categorías padre (seed: 20260709150000_seed_catalog_data.sql)
-const CATEGORY_VISUALS: Record<string, { image: StaticImageData; gridArea: string }> = {
-  'estructuras-multiestaciones': { image: Racks, gridArea: 'md:col-span-2 md:row-span-2' },
-  maquinas: { image: Machine, gridArea: 'md:col-span-2 md:row-span-1' },
-  'cardio-entrenamiento': { image: Cardio, gridArea: 'md:col-span-1 md:row-span-1' },
-  'bancos-soportes': { image: Dumbbells, gridArea: 'md:col-span-1 md:row-span-1' },
-};
+// Prioridad editorial para el grid 2x2+2x1+1+1 (4 celdas = 8 posiciones).
+// Slugs verificados contra la DB real (2026-12-04). Categorías nuevas sin
+// entrada aquí simplemente no salen en el destacado del home.
+const FEATURED = [
+  { slug: 'estructuras-y-multiestaciones', image: Racks, gridArea: 'md:col-span-2 md:row-span-2' },
+  { slug: 'maquinas-lingoteras', image: Machine, gridArea: 'md:col-span-2 md:row-span-1' },
+  { slug: 'cardio-y-funcional', image: Cardio, gridArea: 'md:col-span-1 md:row-span-1' },
+  { slug: 'peso-libre-y-accesorios', image: Dumbbells, gridArea: 'md:col-span-1 md:row-span-1' },
+];
 
 export default function CategoryGrid({ categories: dbCategories }: { categories: Category[] }) {
   const parents = dbCategories.filter((c) => !c.parent_id);
 
-  const display = Object.entries(CATEGORY_VISUALS)
-    .flatMap(([slug, config]) => {
-      const category = parents.find((c) => c.slug === slug);
-      return category ? [{ ...config, name: category.name, slug }] : [];
-    })
-    .slice(0, 4);
+  const display = FEATURED.flatMap((config) => {
+    const category = parents.find((c) => c.slug === config.slug);
+    return category ? [{ ...config, name: category.name }] : [];
+  }).slice(0, 4);
 
   if (display.length === 0) return null;
 

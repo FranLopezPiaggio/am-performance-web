@@ -13,7 +13,10 @@ export default function ProductGallery({
   images: ProductImage[];
   productName: string;
 }) {
-  const sorted = [...images].sort((a, b) => a.display_order - b.display_order);
+  // La DB tiene filas duplicadas de product_images (mismo URL); la UI no las muestra dos veces.
+  const sorted = [...images]
+    .sort((a, b) => a.display_order - b.display_order)
+    .filter((image, index, all) => all.findIndex((other) => other.image_url === image.image_url) === index);
   const primaryIndex = sorted.findIndex((image) => image.is_primary);
   const [selectedIndex, setSelectedIndex] = useState(primaryIndex >= 0 ? primaryIndex : 0);
   const [isOpen, setIsOpen] = useState(false);
