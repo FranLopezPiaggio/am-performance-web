@@ -2,13 +2,11 @@ import { test, expect } from '@playwright/test';
 
 async function fillProjectForm(page: import('@playwright/test').Page) {
   await page.getByPlaceholder('Tu nombre').fill('Juan Pérez');
-  await page.getByPlaceholder('Tu teléfono').fill('+5491123456789');
+  await page.getByPlaceholder('Teléfono').fill('+5491123456789');
   await page.getByPlaceholder('tu@email.com').fill('juan@example.com');
-  await page.getByPlaceholder('Calle y número').fill('Av. Siempre Viva 123');
-  await page.getByPlaceholder('Tu ciudad/provincia').fill('Banfield');
-  await page.getByPlaceholder('ej. 100').fill('100m²');
+  await page.getByPlaceholder('Calle, número, ciudad, provincia').fill('Av. Siempre Viva 123, Lomas de Zamora');
+  await page.getByPlaceholder('ej. 100').fill('100');
   await page.locator('select[name="gymStyle"]').selectOption('crossfit');
-  await page.locator('select[name="budget"]').selectOption('150k-500k');
 }
 
 test.describe('Consulta por proyecto', () => {
@@ -22,10 +20,13 @@ test.describe('Consulta por proyecto', () => {
     });
 
     await page.goto('/proyectos');
-    await fillProjectForm(page);
-    await page.getByRole('button', { name: /Enviar Consulta/i }).click();
+    // El submit puede caer antes de la hidratación; toPass reintenta el flujo.
+    await expect(async () => {
+      await fillProjectForm(page);
+      await page.getByRole('button', { name: /Enviar Consulta/i }).click();
+      await expect(page.getByRole('heading', { name: /Consulta Enviada/i })).toBeVisible({ timeout: 3000 });
+    }).toPass({ timeout: 20000 });
 
-    await expect(page.getByRole('heading', { name: /Consulta Enviada/i })).toBeVisible();
     await expect(page.getByRole('link', { name: /Volver al Inicio/i })).toBeVisible();
   });
 
@@ -39,10 +40,12 @@ test.describe('Consulta por proyecto', () => {
     });
 
     await page.goto('/proyectos');
-    await fillProjectForm(page);
-    await page.getByRole('button', { name: /Enviar Consulta/i }).click();
+    await expect(async () => {
+      await fillProjectForm(page);
+      await page.getByRole('button', { name: /Enviar Consulta/i }).click();
+      await expect(page.getByRole('alert').filter({ hasText: 'Ingresa un email válido.' })).toBeVisible({ timeout: 3000 });
+    }).toPass({ timeout: 20000 });
 
-    await expect(page.getByRole('alert')).toContainText('Ingresa un email válido.');
     await expect(page.getByRole('heading', { name: /Consulta Enviada/i })).toHaveCount(0);
   });
 });

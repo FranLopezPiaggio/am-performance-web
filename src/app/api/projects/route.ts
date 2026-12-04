@@ -21,7 +21,7 @@ const createProjectLeadSchema = z.object({
  * No requiere autenticación (es un formulario público).
  * Usa service_role key para insertar (bypass de RLS).
  *
- * Request body: { customerInfo: { name, email, phone, address, city, squareMeters?, gymStyle, budget, requirements? } }
+ * Request body: { customerInfo: { name, email, phone, address, squareMeters?, gymStyle, requirements?, city?, budget? } }
  * Success: { success: true, recordId: string }
  * Error:   { success: false, error: string }
  */
@@ -68,10 +68,12 @@ export async function POST(req: Request) {
       .from('project_consultations')
       .insert({
         lead_id: lead.id,
-        address: `${customerInfo.address}, ${customerInfo.city}`,
+        address: customerInfo.city
+          ? `${customerInfo.address}, ${customerInfo.city}`
+          : customerInfo.address,
         square_meters: squareMeters,
         gym_type: customerInfo.gymStyle,
-        budget_range: customerInfo.budget,
+        budget_range: customerInfo.budget || null,
         additional_notes: customerInfo.requirements || null,
         status: 'new',
       })

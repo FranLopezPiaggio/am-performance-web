@@ -5,7 +5,7 @@ export const projectFormSchema = z.object({
   email: z.string().email("Ingresa un email válido.").max(255),
   phone: z.string().regex(/^\+[1-9]\d{6,14}$/, "El teléfono debe estar en formato internacional: +541112345678."),
   address: z.string().min(5, "La dirección es requerida.").max(500),
-  city: z.string().min(2, "La ciudad/provincia es requerida.").max(255),
+  city: z.string().max(255).optional(),
   squareMeters: z.preprocess(
     (value) => {
       if (typeof value !== 'string') return value;
@@ -20,7 +20,7 @@ export const projectFormSchema = z.object({
       .optional()
   ),
   gymStyle: z.string().min(1, "Selecciona un estilo de gimnasio."),
-  budget: z.string().min(1, "Selecciona un presupuesto."),
+  budget: z.string().optional(),
   requirements: z.string().max(2000).optional()
 });
 

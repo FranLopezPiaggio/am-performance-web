@@ -41,9 +41,14 @@ describe('projectFormSchema', () => {
     expect(result.success).toBe(false);
   });
 
-  it('rejects empty budget', () => {
+  it('accepts empty budget (field removed from form)', () => {
     const result = projectFormSchema.safeParse({ ...validData, budget: '' });
-    expect(result.success).toBe(false);
+    expect(result.success).toBe(true);
+  });
+
+  it('accepts payload without city/budget (campos opcionales)', () => {
+    const { name, email, phone, address, gymStyle } = validData;
+    expect(projectFormSchema.safeParse({ name, email, phone, address, gymStyle }).success).toBe(true);
   });
 
   it('accepts optional fields (squareMeters, requirements)', () => {
