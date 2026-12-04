@@ -52,7 +52,7 @@ test.describe('Enviar orden', () => {
     await expect(page).toHaveURL(/\/gracias$/);
     await expect(page.getByText('#undefined')).toHaveCount(0);
     await expect(page.getByText('$NaN')).toHaveCount(0);
-    await expect(page.getByText('$1,000')).toBeVisible();
+    await expect(page.getByText('$1,000').first()).toBeVisible();
   });
 
   test('muestra el error del servidor sin abrir el modal', async ({ page }) => {
@@ -71,7 +71,7 @@ test.describe('Enviar orden', () => {
     await page.getByPlaceholder('Calle 123, Ciudad, CP 1234').fill('Av. Siempre Viva 123');
     await page.getByRole('button', { name: /Enviar Orden por WhatsApp/i }).click();
 
-    await expect(page.getByText(/sin stock suficiente/i)).toBeVisible();
+    await expect(page.getByText(/tienen stock suficiente/i)).toBeVisible();
     await expect(page.getByRole('heading', { name: /Pedido Recibido/i })).toHaveCount(0);
   });
 });

@@ -14,15 +14,19 @@ export default function ShowroomHero() {
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const pauseTimeoutRef = useRef<number | null>(null);
+  const userPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const playVideo = () => {
     const v = videoRef.current;
     if (!v) return;
+    userPausedRef.current = false;
+    v.muted = true; // React no hidrata el atributo muted (issue #10389)
     void v.play().then(() => setIsPlaying(true)).catch(() => {});
   };
 
   const pauseVideo = () => {
+    userPausedRef.current = true;
     videoRef.current?.pause();
     setIsPlaying(false);
   };
@@ -30,6 +34,7 @@ export default function ShowroomHero() {
   useEffect(() => {
     const v = videoRef.current;
     if (!v || prefersReducedMotion) return;
+    v.muted = true;
     void v.play().then(() => setIsPlaying(true)).catch(() => {});
     return () => v.pause();
   }, [prefersReducedMotion, video]);
@@ -43,6 +48,7 @@ export default function ShowroomHero() {
 
   const handleEnded = () => {
     pauseTimeoutRef.current = window.setTimeout(() => {
+      if (userPausedRef.current) return;
       const v = videoRef.current;
       if (!v) return;
       v.currentTime = 0;
@@ -101,14 +107,14 @@ export default function ShowroomHero() {
           className="h-full w-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brutal-black via-brutal-black/25 to-transparent" />
-        {/* <button
+        <button
           type="button"
           onClick={() => (isPlaying ? pauseVideo() : playVideo())}
           aria-label={isPlaying ? 'Pausar video' : 'Reproducir video'}
-          className="absolute bottom-4 right-4 z-10 border border-white/40 bg-brutal-black/80 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white hover:border-neon-green hover:text-neon-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-neon-green"
+          className="absolute bottom-4 right-4 z-10 border border-white/40 bg-brutal-black/80 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:border-neon-green hover:text-neon-green focus-visible:outline focus-visible:outline-2 focus-visible:outline-neon-green"
         >
           {isPlaying ? 'Pausar' : 'Reproducir'}
-        </button> */}
+        </button>
       </motion.div>
     </section>
   );

@@ -3,9 +3,11 @@ import { test, expect } from '@playwright/test';
 test.describe('Conocer el showroom', () => {
   test('el nav lleva al showroom y sus CTAs apuntan a WhatsApp', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('navigation').getByRole('link', { name: 'Showroom' }).first().click();
-
-    await expect(page).toHaveURL(/\/showroom$/);
+    // El click puede caer durante la hidratación (el router lo traga); toPass reintenta.
+    await expect(async () => {
+      await page.getByRole('navigation').getByRole('link', { name: 'Showroom' }).first().click();
+      await expect(page).toHaveURL(/\/showroom$/, { timeout: 3000 });
+    }).toPass({ timeout: 20000 });
     await expect(page.getByRole('heading', { name: 'SHOWROOM' })).toBeVisible();
 
     const visitLinks = page.getByRole('link', { name: /Agendar visita/i });

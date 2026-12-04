@@ -5,6 +5,8 @@ import { trackProductAddedToCart } from '@/lib/analytics/events';
 
 export interface CartItem {
   id: string;
+  // Identidad de línea: dos variantes del mismo producto no deben fusionarse
+  lineId: string;
   variantId?: string;
   name: string;
   price: number;
@@ -50,8 +52,8 @@ type AddToCartProduct = BaseProduct & {
 interface CartContextType {
   cart: CartItem[];
   addToCart: (product: AddToCartProduct, quantity: number) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  removeFromCart: (lineId: string) => void;
+  updateQuantity: (lineId: string, quantity: number) => void;
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
@@ -71,7 +73,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const savedCart = localStorage.getItem('am-performance-cart');
       if (savedCart) {
         try {
-          return JSON.parse(savedCart);
+          const items: CartItem[] = JSON.parse(savedCart);
+          // Migración: carritos guardados antes de lineId
+          return items.map((item) => ({
+            ...item,
+            lineId: item.lineId ?? (item.variantId ? `${item.id}:${item.variantId}` : item.id),
+          }));
         } catch (e) {
           console.error('Failed to parse cart', e);
         }
@@ -95,7 +102,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
 
     trackProductAddedToCart({
-      variant_id: product.id,
+      variant_id: product.variantId ?? product.id,
       product_name: product.name,
       price: product.price,
       quantity,
@@ -104,15 +111,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
 
     setCart((prevCart) => {
-      const existingItem = prevCart.find((item) => item.id === product.id);
+      const lineId = product.variantId ? `${product.id}:${product.variantId}` : product.id;
+      const existingItem = prevCart.find((item) => item.lineId === lineId);
       if (existingItem) {
         return prevCart.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
+          item.lineId === lineId ? { ...item, quantity: item.quantity + quantity } : item
         );
       }
       // AMP-023: Include delivery fields
       return [...prevCart, {
         ...product,
+        lineId,
         image: imageString,
         quantity,
         immediatelyAvailable: product.immediatelyAvailable ?? true,
@@ -121,15 +130,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const removeFromCart = (productId: string) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
+  const removeFromCart = (lineId: string) => {
+    setCart((prevCart) => prevCart.filter((item) => item.lineId !== lineId));
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (lineId: string, quantity: number) => {
     if (quantity < 1) return;
     setCart((prevCart) =>
       prevCart.map((item) =>
-        item.id === productId ? { ...item, quantity } : item
+        item.lineId === lineId ? { ...item, quantity } : item
       )
     );
   };

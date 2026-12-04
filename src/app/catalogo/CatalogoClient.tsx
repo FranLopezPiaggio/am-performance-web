@@ -23,7 +23,6 @@ export default function CatalogoClient({ initialProducts, total, categories }: C
   const supabase = useSupabase();
   const searchParams = useSearchParams();
   const categoria = searchParams.get('categoria');
-  const ofertas = searchParams.get('ofertas') === 'true';
   const search = searchParams.get('search');
 
   const [products, setProducts] = useState<ProductCardData[]>(initialProducts);
@@ -96,7 +95,7 @@ export default function CatalogoClient({ initialProducts, total, categories }: C
           <Link
             href="/catalogo"
             className={`whitespace-nowrap px-5 py-2 text-xs font-bold uppercase tracking-widest border transition-colors ${
-              !categoria && !ofertas
+              !categoria
                 ? 'bg-neon-green text-brutal-black border-neon-green'
                 : 'border-white/20 text-white/60 hover:text-white hover:border-white/40'
             }`}
@@ -116,16 +115,6 @@ export default function CatalogoClient({ initialProducts, total, categories }: C
               {cat.name}
             </Link>
           ))}
-          <Link
-            href="/catalogo?ofertas=true"
-            className={`whitespace-nowrap px-5 py-2 text-xs font-bold uppercase tracking-widest border transition-colors ${
-              ofertas
-                ? 'bg-neon-green text-brutal-black border-neon-green'
-                : 'border-white/20 text-white/60 hover:text-white hover:border-white/40'
-            }`}
-          >
-            Ofertas
-          </Link>
         </div>
       </section>
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import Link from 'next/link';
 import { HERO_SLIDES, type HeroSlide } from '@/lib/config/hero';
 
@@ -22,6 +22,7 @@ interface HeroProps {
 
 export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [inView, setInView] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -73,11 +74,12 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
   }, [inView, useVideo, current]);
 
   useEffect(() => {
+    if (paused || reducedMotion) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, paused, reducedMotion]);
 
   const next = () => setCurrent((prev) => (prev + 1) % slides.length);
   const prev = useCallback(() => setCurrent((p) => (p - 1 + slides.length) % slides.length), [slides.length]);
@@ -107,9 +109,6 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
 
   const textBlock = (
     <div className="flex flex-col items-start">
-      <p className="text-neon-green font-bold uppercase tracking-[0.3em] text-sm mb-4">
-        AM <span className="text-white">Performance</span>
-      </p>
       <h1 className="text-6xl md:text-8xl font-display uppercase tracking-tighter leading-[0.9] mb-6 max-w-3xl">
         {slide.title}
       </h1>
@@ -125,7 +124,7 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
     <section ref={sectionRef} className="relative h-[80vh] w-full overflow-hidden bg-brutal-black">
       <div
         key={current}
-        className={`absolute inset-0 animate-[fadeIn_0.7s_ease] ${useVideo ? 'bg-blue-600' : ''}`}
+        className={`absolute inset-0 ${reducedMotion ? '' : 'animate-[fadeIn_0.7s_ease]'} bg-brutal-black`}
       >
         {slide.layout === 'split' ? (
           <div className="h-full grid grid-cols-1 md:grid-cols-2">
@@ -156,10 +155,17 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
 
       {/* Controls */}
       <div className="absolute bottom-10 right-10 flex space-x-4">
-        <button onClick={prev} className="p-4 border border-white/20 hover:bg-white/10 transition-colors">
+        <button
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? 'Reanudar slides' : 'Pausar slides'}
+          className="p-4 border border-white/20 hover:bg-white/10 transition-colors"
+        >
+          {paused ? <Play size={24} /> : <Pause size={24} />}
+        </button>
+        <button onClick={prev} aria-label="Slide anterior" className="p-4 border border-white/20 hover:bg-white/10 transition-colors">
           <ChevronLeft size={24} />
         </button>
-        <button onClick={next} className="p-4 border border-white/20 hover:bg-white/10 transition-colors">
+        <button onClick={next} aria-label="Slide siguiente" className="p-4 border border-white/20 hover:bg-white/10 transition-colors">
           <ChevronRight size={24} />
         </button>
       </div>
@@ -169,7 +175,7 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
         {slides.map((_, i) => (
           <div
             key={i}
-            className={`h-1 transition-all duration-300 ${i === current ? 'w-12 bg-neon-green' : 'w-4 bg-white/20'}`}
+            className={`h-1 transition-[width] duration-300 ${i === current ? 'w-12 bg-neon-green' : 'w-4 bg-white/20'}`}
           />
         ))}
       </div>

@@ -247,7 +247,7 @@ export default function CartPage() {
           <div className="lg:col-span-2 space-y-4">
             {cart.map((item) => (
               <div
-                key={item.id}
+                key={item.lineId}
                 className="bg-white/5 border border-white/10 p-4 flex items-center gap-6"
               >
                 <div className="relative w-24 h-24 bg-brutal-black flex-shrink-0">
@@ -281,7 +281,7 @@ export default function CartPage() {
                 <div className="flex items-center space-x-4">
                   <div className="flex items-center border border-white/20">
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                      onClick={() => updateQuantity(item.lineId, item.quantity - 1)}
                       className="p-2 hover:bg-white/10 transition-colors"
                     >
                       <Minus size={16} />
@@ -290,7 +290,7 @@ export default function CartPage() {
                       {item.quantity}
                     </span>
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                      onClick={() => updateQuantity(item.lineId, item.quantity + 1)}
                       className="p-2 hover:bg-white/10 transition-colors"
                     >
                       <Plus size={16} />
@@ -298,7 +298,7 @@ export default function CartPage() {
                   </div>
 
                   <button
-                    onClick={() => removeFromCart(item.id)}
+                    onClick={() => removeFromCart(item.lineId)}
                     className="p-2 text-white/30 hover:text-red-500 transition-colors"
                   >
                     <Trash2 size={20} />
