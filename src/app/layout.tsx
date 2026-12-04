@@ -6,8 +6,6 @@ import { AuthProvider } from '@/context/AuthContext';
 import { SupabaseProvider } from '@/context/SupabaseProvider';
 import MotionProvider from '@/context/MotionProvider';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { ModalProvider } from '@/components/providers/ModalProvider';
-import ProductModalWrapper from '@/components/providers/ProductModalWrapper';
 import dynamic from 'next/dynamic';
 
 const PostHogProvider = dynamic(
@@ -52,10 +50,7 @@ export default function RootLayout({
                 <SupabaseProvider>
                 <CategoriesProvider>
                 <CartProvider>
-                  <ModalProvider>
-                    {children}
-                    <ProductModalWrapper />
-                  </ModalProvider>
+                  {children}
                 </CartProvider>
               </CategoriesProvider>
               </SupabaseProvider>
