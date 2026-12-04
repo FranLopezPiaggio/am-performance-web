@@ -10,7 +10,7 @@ export default function ShowroomGallery() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-right mb-12 border-b border-white/10 pb-6">
           <h2 className="text-4xl md:text-6xl font-display uppercase tracking-tighter leading-none ml-auto max-w-3xl">
-            Conoce nuestros productos en persona
+            Adentro del showroom
           </h2>
         </div>
 
@@ -25,7 +25,7 @@ export default function ShowroomGallery() {
                 alt={`Equipamiento del showroom de AM Performance, foto ${i + 1}`}
                 fill
                 className="object-cover"
-                sizes="100%"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
             </div>
           ))}

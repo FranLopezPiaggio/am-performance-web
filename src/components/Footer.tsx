@@ -19,7 +19,7 @@ export default function Footer() {
           <h5 className="font-bold uppercase tracking-widest text-xs mb-6 text-neon-green">Navegación</h5>
           <ul className="space-y-4 text-sm uppercase tracking-widest font-medium">
             <li><Link href="/catalogo" className="hover:text-neon-green transition-colors">Catálogo</Link></li>
-            <li><Link href="/catalogo?ofertas=true" className="hover:text-neon-green transition-colors">Ofertas</Link></li>
+            <li><Link href="/proyectos" className="hover:text-neon-green transition-colors">Proyectos</Link></li>
             <li><Link href="/showroom" className="hover:text-neon-green transition-colors">Showroom</Link></li>
             <li><a href={getWhatsAppUrl('info')} target="_blank" rel="noopener noreferrer" className="hover:text-neon-green transition-colors">Contacto</a></li>
           </ul>
@@ -54,7 +54,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/5 py-8 text-center">
         <p className="text-[10px] uppercase tracking-[0.5em] text-white/20">
-          © 2026 AM PERFORMANCE. HIGH PERFORMANCE EQUIPMENT.
+          © 2026 AM PERFORMANCE. EQUIPAMIENTO PARA GIMNASIOS.
         </p>
       </div>
     </footer>

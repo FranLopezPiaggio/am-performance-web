@@ -73,7 +73,7 @@ export default function Navbar() {
     setIsClient(true);
   }, []);
 
-  const btnClass = "flex items-center space-x-2 px-4 py-2 text-sm font-medium uppercase tracking-widest border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-all duration-200";
+  const btnClass = "flex items-center space-x-2 px-4 py-2 text-sm font-medium uppercase tracking-widest border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-colors duration-200";
 
   return (
     <>
@@ -86,7 +86,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
-            <Link href="/" className="flex items-center space-x-2 ml-[-30px]">
+            <Link href="/" className="flex items-center space-x-2">
               <Image src="/logo/AMPerformance_Version_original.png" alt="AMP-Logo" width={300} height={66}
                 loading="eager" />
             </Link>
@@ -111,7 +111,7 @@ export default function Navbar() {
                     aria-haspopup="true"
                     aria-expanded={isCategoriesOpen}
                   >
-                    Catalogo
+                    Catálogo
                   </Link>
                   <ChevronDown size={16} />
                 </div>
@@ -138,7 +138,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/showroom"
-                className="px-4 py-2 text-sm font-medium uppercase tracking-widest border border-white/60 text-white hover:bg-neon-green hover:text-brutal-black hover:border-neon-green transition-colors duration-200"
+                className="px-4 py-2 text-sm font-medium uppercase tracking-widest border border-white/30 text-white hover:bg-neon-green hover:text-brutal-black hover:border-neon-green transition-colors duration-200"
               >
                 Showroom
               </Link>
@@ -163,8 +163,8 @@ export default function Navbar() {
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Buscar productos..."
-                        className="w-52 max-w-[calc(100vw-2rem)] bg-white/5 border border-white/20 text-white text-sm px-4 py-2 focus:outline-none focus:border-neon-green uppercase tracking-widest placeholder:text-white/50"
+                        placeholder="Buscar"
+                        className="w-52 max-w-[calc(100vw-2rem)] bg-white/5 border border-white/20 text-white text-sm px-4 py-2 focus:outline-none focus:border-neon-green placeholder:text-white/50"
                         autoFocus
                       />
                     </form>
@@ -179,7 +179,7 @@ export default function Navbar() {
                   >
                     Salir
                   </button>
-                  <Link href="/admin" className="w-8 h-8 bg-neon-green rounded-full flex items-center justify-center text-brutal-black font-bold text-xs hover:scale-110 transition-transform">
+                  <Link href="/admin" className="w-8 h-8 bg-neon-green flex items-center justify-center text-brutal-black font-bold text-xs hover:bg-white transition-colors">
                     {user.email?.[0]?.toUpperCase() || 'U'}
                   </Link>
                 </div>
@@ -187,7 +187,7 @@ export default function Navbar() {
               <Link href="/carrito" className="p-3 hover:text-neon-green transition-colors relative" aria-label="Ver carrito">
                 <ShoppingCart size={20} />
                 {isClient && totalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-neon-green text-brutal-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+                  <span className="absolute -top-1 -right-1 bg-neon-green text-brutal-black text-[10px] font-bold w-4 h-4 flex items-center justify-center"
                     suppressHydrationWarning={true}>
                     {totalItems}
                   </span>
@@ -225,15 +225,15 @@ export default function Navbar() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Buscar productos..."
-                    className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 focus:outline-none focus:border-neon-green uppercase tracking-widest placeholder:text-white/50"
+                    placeholder="Buscar"
+                    className="w-full bg-white/5 border border-white/20 text-white text-sm px-4 py-3 focus:outline-none focus:border-neon-green placeholder:text-white/50"
                   />
                   <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-neon-green">
                     <Search size={18} />
                   </button>
                 </form>
                 <div className="space-y-2">
-                  <p className="text-[10px] uppercase tracking-widest text-white/50 font-bold">Catalogo</p>
+                  <p className="text-[10px] uppercase tracking-widest text-white/50 font-bold">Catálogo</p>
                   {categories.map((cat) => (
                     <Link
                       key={cat.slug}

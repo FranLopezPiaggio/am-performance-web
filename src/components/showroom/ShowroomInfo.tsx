@@ -19,7 +19,7 @@ export default function ShowroomInfo() {
 
       <div className="relative max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10 items-stretch">
-          <div className="relative flex h-full flex-col border border-white/15 bg-brutal-black/85 p-8 brutal-shadow backdrop-blur-sm lg:col-span-1">
+          <div className="relative flex h-full flex-col border border-white/15 bg-brutal-black/90 p-8 brutal-shadow lg:col-span-1">
             <div className="absolute inset-x-0 top-0 h-1 bg-neon-green" />
 
             <p className="text-neon-green text-xs font-display uppercase tracking-[0.25em] mb-4">

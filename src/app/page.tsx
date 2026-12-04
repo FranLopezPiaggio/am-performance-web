@@ -49,13 +49,10 @@ function BestSellersFallback() {
 
 export default function Home() {
   return (
-    <main className="min-h-screen pb-24">
+    <main className="min-h-screen pt-20 pb-24">
       <Navbar />
       <TrustBar />
       <Hero />
-
-      {/* Showroom Banner CTA */}
-      <ShowroomBanner />
 
       <Suspense fallback={<GridFallback />}>
         <CategoryGridWrapper />
@@ -64,6 +61,9 @@ export default function Home() {
       <Suspense fallback={<BestSellersFallback />}>
         <BestSellersWrapper />
       </Suspense>
+
+      {/* Showroom Banner CTA */}
+      <ShowroomBanner />
 
       {/* Footer */}
       <Footer />

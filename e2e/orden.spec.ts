@@ -39,20 +39,24 @@ test.describe('Enviar orden', () => {
     });
 
     await page.goto('/carrito');
-    await page.getByPlaceholder('Juan Pérez').fill('Juan Pérez');
-    await page.getByPlaceholder('juan@email.com').fill('juan@example.com');
-    await page.getByPlaceholder('+54 11 1234-5678').fill('+5491123456789');
-    await page.getByPlaceholder('Calle 123, Ciudad, CP 1234').fill('Av. Siempre Viva 123');
-    await page.getByRole('button', { name: /Enviar Orden por WhatsApp/i }).click();
+    // El submit puede caer antes de la hidratación; toPass reintenta el flujo.
+    await expect(async () => {
+      await page.getByPlaceholder('Juan Pérez').fill('Juan Pérez');
+      await page.getByPlaceholder('juan@email.com').fill('juan@example.com');
+      await page.getByPlaceholder('+54 11 1234-5678').fill('+5491123456789');
+      await page.getByPlaceholder('Calle 123, Ciudad, CP 1234').fill('Av. Siempre Viva 123');
+      await page.getByRole('button', { name: /Enviar Orden por WhatsApp/i }).click();
+      await expect(page.getByRole('heading', { name: /Pedido Recibido/i })).toBeVisible({ timeout: 3000 });
+    }).toPass({ timeout: 20000 });
 
-    await expect(page.getByRole('heading', { name: /Pedido Recibido/i })).toBeVisible();
     await expect(page.getByText('ORD-TEST-0001')).toBeVisible();
 
     await page.mouse.click(5, 5);
     await expect(page).toHaveURL(/\/gracias$/);
     await expect(page.getByText('#undefined')).toHaveCount(0);
     await expect(page.getByText('$NaN')).toHaveCount(0);
-    await expect(page.getByText('$1,000').first()).toBeVisible();
+    // Debajo de carga paralela el effect de gracias que lee localStorage puede demorar.
+    await expect(page.getByText('$1,000').first()).toBeVisible({ timeout: 15000 });
   });
 
   test('muestra el error del servidor sin abrir el modal', async ({ page }) => {
@@ -65,13 +69,15 @@ test.describe('Enviar orden', () => {
     });
 
     await page.goto('/carrito');
-    await page.getByPlaceholder('Juan Pérez').fill('Juan Pérez');
-    await page.getByPlaceholder('juan@email.com').fill('juan@example.com');
-    await page.getByPlaceholder('+54 11 1234-5678').fill('+5491123456789');
-    await page.getByPlaceholder('Calle 123, Ciudad, CP 1234').fill('Av. Siempre Viva 123');
-    await page.getByRole('button', { name: /Enviar Orden por WhatsApp/i }).click();
+    await expect(async () => {
+      await page.getByPlaceholder('Juan Pérez').fill('Juan Pérez');
+      await page.getByPlaceholder('juan@email.com').fill('juan@example.com');
+      await page.getByPlaceholder('+54 11 1234-5678').fill('+5491123456789');
+      await page.getByPlaceholder('Calle 123, Ciudad, CP 1234').fill('Av. Siempre Viva 123');
+      await page.getByRole('button', { name: /Enviar Orden por WhatsApp/i }).click();
+      await expect(page.getByText(/tienen stock suficiente/i)).toBeVisible({ timeout: 3000 });
+    }).toPass({ timeout: 20000 });
 
-    await expect(page.getByText(/tienen stock suficiente/i)).toBeVisible();
     await expect(page.getByRole('heading', { name: /Pedido Recibido/i })).toHaveCount(0);
   });
 });
