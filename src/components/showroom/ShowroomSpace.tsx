@@ -18,7 +18,7 @@ export default function ShowroomSpace() {
       <SplitSection
         media={
           <Image
-            src={space}
+            src={'/img/frames/video-1/frame-038.jpg'}
             alt="Equipamiento del showroom de AM Performance"
             fill
             className="object-cover"
