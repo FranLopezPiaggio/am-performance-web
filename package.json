@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "test:perf": "node scripts/perf-audit.mjs",
+    "test:lhci": "lhci autorun"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.59.0",
@@ -37,6 +39,7 @@
     "postcss": "^8.5.10"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.61.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

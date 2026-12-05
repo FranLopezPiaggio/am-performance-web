@@ -98,3 +98,6 @@ public/img/old
 /videos/
 /public/img/frames/
 /frames-video4/
+
+# Lighthouse CI reports
+/.lighthouseci/
