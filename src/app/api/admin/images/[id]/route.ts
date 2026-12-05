@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { verifyAdminRequest } from '@/lib/supabase/admin-auth';
 import { imageService } from '@/lib/services/image.service';
 
@@ -31,6 +32,7 @@ export async function DELETE(
       );
     }
 
+    revalidateTag('products', 'max');
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Image delete error:', error);

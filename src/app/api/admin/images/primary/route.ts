@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
 import { verifyAdminRequest } from '@/lib/supabase/admin-auth';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -64,6 +65,7 @@ export async function POST(request: Request) {
       );
     }
 
+    revalidateTag('products', 'max');
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Image primary error:', error);

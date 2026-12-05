@@ -1,6 +1,5 @@
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
-import { getProducts, getProductCount, getCategories } from '@/lib/supabase/queries';
+import { getCachedProducts, getCachedProductCount, getCachedCategories } from '@/lib/supabase/queries';
 import { mapProductToCard } from '@/lib/mappers/productMapper';
 import Navbar from '@/components/Navbar';
 import CatalogoClient from './CatalogoClient';
@@ -15,15 +14,14 @@ export default async function CatalogoPage({
   const categoria = typeof sp.categoria === 'string' ? sp.categoria : undefined;
   const search = typeof sp.search === 'string' ? sp.search : undefined;
 
-  const supabase = await createClient();
   const filters: ProductFilters = {};
   if (categoria) filters.categorySlug = categoria;
   if (search) filters.search = search;
 
   const [products, total, categories] = await Promise.all([
-    getProducts(supabase, { ...filters, limit: 12, offset: 0 }),
-    getProductCount(supabase, filters),
-    getCategories(supabase),
+    getCachedProducts({ ...filters, limit: 12, offset: 0 }),
+    getCachedProductCount(filters),
+    getCachedCategories(),
   ]);
 
   const initialProducts = products.map(mapProductToCard);

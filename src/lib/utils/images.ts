@@ -10,6 +10,20 @@ export function optimizeCloudinaryUrl(url: string): string {
   return url.replace('/image/upload/', '/image/upload/f_auto,q_auto/');
 }
 
+/** URL de Cloudinary con ancho explícito (f_auto,q_auto,w_). */
+export function cloudinaryUrlWithWidth(url: string, width: number): string {
+  if (!url || !url.includes('res.cloudinary.com')) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
+}
+
+/**
+ * srcSet responsivo directo contra Cloudinary.
+ * Evita el proxy de `/_next/image` y la doble optimización on-demand.
+ */
+export function cloudinarySrcSet(url: string, widths: number[] = [400, 800, 1200, 1600]): string {
+  return widths.map((width) => `${cloudinaryUrlWithWidth(url, width)} ${width}w`).join(', ');
+}
+
 /**
  * Genera una URL de imagen robusta para productos.
  * Aplica optimización Cloudinary si corresponde.

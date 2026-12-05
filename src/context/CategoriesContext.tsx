@@ -9,14 +9,17 @@ const CategoriesContext = createContext<Category[]>([]);
 
 export function CategoriesProvider({
   children,
+  initialCategories = [],
 }: {
   children: React.ReactNode;
+  initialCategories?: Category[];
 }) {
   const supabase = useSupabase();
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>(initialCategories);
 
   useEffect(() => {
-    if (!supabase) return;
+    // Si el root layout ya pasó categorías del servidor, no refetch en cada página.
+    if (initialCategories.length > 0 || !supabase) return;
     let cancelled = false;
     getCategories(supabase).then((data) => {
       if (cancelled) return;
@@ -25,7 +28,7 @@ export function CategoriesProvider({
       // ponytail: categorías fallan → Navbar sin dropdown
     });
     return () => { cancelled = true; };
-  }, [supabase]);
+  }, [supabase, initialCategories.length]);
 
   return (
     <CategoriesContext.Provider value={categories}>

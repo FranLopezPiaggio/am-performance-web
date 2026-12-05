@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { verifyAdminRequest } from '@/lib/supabase/admin-auth';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { imageService } from '@/lib/services/image.service';
@@ -92,6 +93,7 @@ export async function POST(request: Request) {
       originalFilename,
     });
 
+    revalidateTag('products', 'max');
     return NextResponse.json(image, { status: 201 });
   } catch (error) {
     console.error('Image save error:', error);

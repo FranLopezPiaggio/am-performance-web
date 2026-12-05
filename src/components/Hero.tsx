@@ -24,6 +24,7 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [inView, setInView] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -41,7 +42,13 @@ export default function Hero({ slides = HERO_SLIDES }: HeroProps) {
     () => false
   );
 
-  const useVideo = Boolean(slide.video) && isDesktop && !reducedMotion && !videoFailed;
+  // El video entra después del primer paint: el poster es el LCP, no el mp4.
+  useEffect(() => {
+    const id = window.setTimeout(() => setVideoReady(true), 1200);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const useVideo = videoReady && Boolean(slide.video) && isDesktop && !reducedMotion && !videoFailed;
 
   useEffect(() => {
     if (videoRef.current) {

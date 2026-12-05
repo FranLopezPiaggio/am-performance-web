@@ -12,6 +12,7 @@ const PostHogProvider = dynamic(
   () => import('@/lib/analytics/posthog-provider').then(m => m.PostHogProvider)
 );
 import { CategoriesProvider } from '@/context/CategoriesContext';
+import { getCachedCategories } from '@/lib/supabase/queries';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,11 +30,13 @@ export const metadata: Metadata = {
   description: 'Equipamiento deportivo de alto rendimiento.',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const categories = await getCachedCategories();
+
   return (
     <html lang="es" className={`${inter.variable} ${anton.variable}`}>
       <head>
@@ -48,7 +51,7 @@ export default function RootLayout({
             <AuthProvider>
               <MotionProvider>
                 <SupabaseProvider>
-                <CategoriesProvider>
+                <CategoriesProvider initialCategories={categories}>
                 <CartProvider>
                   {children}
                 </CartProvider>

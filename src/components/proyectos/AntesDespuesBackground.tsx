@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 
 const ANTES = '/img/antes.jpeg';
 const DESPUES = '/img/despues.jpeg';
@@ -48,14 +48,14 @@ export default function AntesDespuesBackground() {
   return (
     <div ref={rootRef} className="absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* Zoom compartido: ambas capas se mueven idénticas y nunca se desalinean */}
-      <motion.div
+      <m.div
         className="absolute inset-0"
         initial={prefersReducedMotion ? false : { scale: 1 }}
         animate={prefersReducedMotion ? undefined : { scale: 1.06 }}
         transition={{ duration: 18, ease: 'linear' }}
       >
         {/* ANTES */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.9 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
@@ -64,14 +64,14 @@ export default function AntesDespuesBackground() {
         />
 
         {/* DESPUES — entra al trigger y queda fijo */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: showAfter ? 0.9 : 0 }}
           transition={{ duration: CROSSFADE_S, ease: 'easeInOut' }}
           className="absolute inset-0 bg-cover bg-center pointer-events-none"
           style={{ backgroundImage: `url(${DESPUES})` }}
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

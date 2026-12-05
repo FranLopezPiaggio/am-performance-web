@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import AntesDespuesBackground from '@/components/proyectos/AntesDespuesBackground';
 import ProjectForm from '@/components/proyectos/ProjectForm';
@@ -35,7 +35,7 @@ export default function ProyectosContent() {
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           className="absolute inset-0 h-full w-full object-cover motion-reduce:opacity-0"
         />
         <button
@@ -50,7 +50,7 @@ export default function ProyectosContent() {
 
         <div className="relative max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
@@ -61,9 +61,9 @@ export default function ProyectosContent() {
               <p className="text-xl text-white/70 max-w-lg">
                 Contanos qué espacio querés equipar y te preparamos una cotización sin cargo.
               </p>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               id="contacto"
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
@@ -71,7 +71,7 @@ export default function ProyectosContent() {
               className="bg-white/5 border border-white/10 p-8 scroll-mt-28"
             >
               <ProjectForm />
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>

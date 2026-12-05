@@ -4,16 +4,14 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
-import { createClient } from '@/lib/supabase/server';
-import { getProduct, getProducts } from '@/lib/supabase/queries';
+import { getCachedProduct, getCachedProducts } from '@/lib/supabase/queries';
 import { mapProductToCard } from '@/lib/mappers/productMapper';
 import { optimizeCloudinaryUrl } from '@/lib/utils/images';
 import ProductDetailClient from './ProductDetailClient';
 
-const getProductCached = cache(async (slug: string) => {
-  const supabase = await createClient();
-  return getProduct(supabase, slug);
-});
+export const revalidate = 60;
+
+const getProductCached = cache(async (slug: string) => getCachedProduct(slug));
 
 export async function generateMetadata({
   params,
@@ -63,8 +61,7 @@ export default async function ProductDetailPage({
 
   if (!product) notFound();
 
-  const supabase = await createClient();
-  const relatedRaw = await getProducts(supabase, {
+  const relatedRaw = await getCachedProducts({
     categorySlug: product.category.slug,
     limit: 5,
   });

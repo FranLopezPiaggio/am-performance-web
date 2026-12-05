@@ -1,4 +1,5 @@
 import { SupabaseClient } from '@supabase/supabase-js';
+import { unstable_cache } from 'next/cache';
 import type {
   Database,
   Category,
@@ -7,6 +8,7 @@ import type {
   ProductVariant,
   ProductImage,
 } from '@/types/database';
+import { createPublicClient } from './public';
 // getOrSet queda para cotizaciones de envío (llamadas externas caras).
 // El count de productos ya no lo usa.
 
@@ -207,4 +209,48 @@ export async function getProductCount(
   const { count, error } = await query;
   if (error) throw error;
   return count || 0;
+}
+
+// ====== Cached public reads (sin cookies: ISR/unstable_cache) ======
+
+const productsCache = unstable_cache(
+  async (filtersJson: string) => {
+    const filters = JSON.parse(filtersJson) as ProductFilters;
+    return getProducts(createPublicClient(), filters);
+  },
+  ['products'],
+  { revalidate: 60, tags: ['products'] }
+);
+
+export function getCachedProducts(filters: ProductFilters = {}) {
+  return productsCache(JSON.stringify(filters));
+}
+
+export const getCachedCategories = unstable_cache(
+  async () => getCategories(createPublicClient()),
+  ['categories'],
+  { revalidate: 300, tags: ['categories'] }
+);
+
+const productCountCache = unstable_cache(
+  async (filtersJson: string) => {
+    const filters = JSON.parse(filtersJson) as Omit<ProductFilters, 'limit' | 'offset'>;
+    return getProductCount(createPublicClient(), filters);
+  },
+  ['product-count'],
+  { revalidate: 60, tags: ['products'] }
+);
+
+export function getCachedProductCount(filters: Omit<ProductFilters, 'limit' | 'offset'> = {}) {
+  return productCountCache(JSON.stringify(filters));
+}
+
+const productBySlugCache = unstable_cache(
+  async (slug: string) => getProduct(createPublicClient(), slug),
+  ['product'],
+  { revalidate: 60, tags: ['products'] }
+);
+
+export function getCachedProduct(slug: string) {
+  return productBySlugCache(slug);
 }

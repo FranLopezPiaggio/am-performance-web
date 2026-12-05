@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { getWhatsAppUrl } from '@/lib/whatsapp';
 import { useShowroomImages } from './useShowroomImages';
@@ -60,7 +60,7 @@ export default function ShowroomHero() {
     <section className="relative bg-brutal-black pt-32 pb-24 overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4">
           {/* Hero Content */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -87,11 +87,11 @@ export default function ShowroomHero() {
                 <ArrowRight size={20} />
               </a>
             </div>
-          </motion.div>
+          </m.div>
       </div>
 
       {/* Hero Video — alto completo del hero, ancho proporcional, fade al negro */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
@@ -102,7 +102,7 @@ export default function ShowroomHero() {
           src={video}
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           onEnded={handleEnded}
           className="h-full w-full object-cover"
         />
@@ -115,7 +115,7 @@ export default function ShowroomHero() {
         >
           {isPlaying ? 'Pausar' : 'Reproducir'}
         </button>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

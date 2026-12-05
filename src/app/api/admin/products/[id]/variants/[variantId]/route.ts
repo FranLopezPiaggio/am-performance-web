@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { z } from 'zod';
 import { verifyAdminRequest } from '@/lib/supabase/admin-auth';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -55,6 +56,7 @@ export async function PATCH(
       );
     }
 
+    revalidateTag('products', 'max');
     return NextResponse.json({ success: true });
   } catch (error) {
     if (error instanceof z.ZodError) {

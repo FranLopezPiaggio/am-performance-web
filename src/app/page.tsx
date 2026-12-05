@@ -3,21 +3,20 @@ import Hero from '@/components/Hero';
 import CategoryGrid from '@/components/CategoryGrid';
 import BestSellersSection from '@/components/BestSellersSection';
 import { Suspense } from 'react';
-import { createClient } from '@/lib/supabase/server';
-import { getCategories, getBestSellers } from '@/lib/supabase/queries';
+import { getCachedCategories, getCachedProducts } from '@/lib/supabase/queries';
 import Footer from '@/components/Footer';
 import ShowroomBanner from '@/components/ShowroomBanner';
 import TrustBar from '@/components/TrustBar';
 
+export const revalidate = 60;
+
 async function CategoryGridWrapper() {
-  const supabase = await createClient();
-  const categories = await getCategories(supabase);
+  const categories = await getCachedCategories();
   return <CategoryGrid categories={categories} />;
 }
 
 async function BestSellersWrapper() {
-  const supabase = await createClient();
-  const bestSellers = await getBestSellers(supabase, 8);
+  const bestSellers = await getCachedProducts({ limit: 8, isActive: true });
   return <BestSellersSection products={bestSellers} />;
 }
 
