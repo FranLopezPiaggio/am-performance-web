@@ -1,0 +1,33 @@
+# AM Performance
+
+AM Performance vende equipamiento profesional para gimnasios, boxes de CrossFit/Hyrox y home gyms en Argentina. También asesora proyectos de diseño y equipamiento de gimnasios completos.
+
+## Datos de contacto
+- Showroom: Manuel Baliña 2040, Banfield, Buenos Aires, Argentina
+- Horario: Lunes a Viernes 9:00 - 19:00
+- Teléfono/WhatsApp: +54 11 58465464
+- Email: amperformanceok@gmail.com
+- Instagram: https://www.instagram.com/amperformance.ok/
+
+## Cómo comprar
+Los pedidos se coordinan por WhatsApp. Los precios y la disponibilidad se consultan y se presupuestan por ese canal; no se publican precios en el sitio. El catálogo permite armar un carrito y enviar la orden por WhatsApp.
+
+## Envíos y garantía
+- Envíos a todo el país.
+- Garantía oficial en el equipamiento.
+
+## Catálogo
+Categorías principales:
+- Bancos & Soportes: https://amperformance.vercel.app/catalogo?categoria=bancos-y-soportes
+- Cardio & Funcional: https://amperformance.vercel.app/catalogo?categoria=cardio-y-funcional
+- Estructuras & Multiestaciones: https://amperformance.vercel.app/catalogo?categoria=estructuras-y-multiestaciones
+- Maquinas a Disco: https://amperformance.vercel.app/catalogo?categoria=maquinas-a-disco
+- Maquinas Lingoteras: https://amperformance.vercel.app/catalogo?categoria=maquinas-lingoteras
+- Peso Libre & Accesorios: https://amperformance.vercel.app/catalogo?categoria=peso-libre-y-accesorios
+
+## Páginas principales
+- Home: https://amperformance.vercel.app/
+- Catálogo completo: https://amperformance.vercel.app/catalogo
+- Proyectos de gimnasios a medida: https://amperformance.vercel.app/proyectos
+- Showroom: https://amperformance.vercel.app/showroom
+- Sitemap: https://amperformance.vercel.app/sitemap.xml

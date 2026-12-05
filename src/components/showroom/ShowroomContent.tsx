@@ -2,6 +2,7 @@ import ShowroomHero from './ShowroomHero';
 import ShowroomSpace from './ShowroomSpace';
 import ShowroomGallery from './ShowroomGallery';
 import ShowroomInfo from './ShowroomInfo';
+import ShowroomFaq from './ShowroomFaq';
 
 export default function ShowroomContent() {
   return (
@@ -10,6 +11,7 @@ export default function ShowroomContent() {
       <ShowroomSpace />
       <ShowroomGallery />
       <ShowroomInfo />
+      <ShowroomFaq />
     </section>
   );
 }

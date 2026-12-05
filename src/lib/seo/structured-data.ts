@@ -98,6 +98,8 @@ export function productJsonLd(product: ProductWithVariants) {
     brand: product.line ? { '@type': 'Brand', name: product.line.name } : { '@type': 'Brand', name: SITE_NAME },
     additionalProperty: [
       { '@type': 'PropertyValue', name: 'Precio', value: 'A consultar' },
+      { '@type': 'PropertyValue', name: 'Disponibilidad', value: 'A confirmar por WhatsApp' },
+      { '@type': 'PropertyValue', name: 'Canal de compra', value: 'Pedido por WhatsApp' },
       ...(SHOWROOM.hours
         ? [{ '@type': 'PropertyValue', name: 'Showroom', value: `Manuel Baliña 2040, Banfield. ${SHOWROOM.hours}` }]
         : []),
