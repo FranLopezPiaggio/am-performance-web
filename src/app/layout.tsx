@@ -13,6 +13,9 @@ const PostHogProvider = dynamic(
 );
 import { CategoriesProvider } from '@/context/CategoriesContext';
 import { getCachedCategories } from '@/lib/supabase/queries';
+import JsonLd from '@/components/seo/JsonLd';
+import { organizationJsonLd, websiteJsonLd } from '@/lib/seo/structured-data';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/config/site';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -26,8 +29,32 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
-  title: 'AM Performance | Equipamiento deportivo',
-  description: 'Equipamiento deportivo de alto rendimiento.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} | Equipamiento para gimnasios`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  icons: {
+    icon: [{ url: '/logo/AMPerformance_Favicon_verde.png', type: 'image/png' }],
+    apple: [{ url: '/logo/AMPerformance_Favicon_verde.png' }],
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'es_AR',
+    url: '/',
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} | Equipamiento para gimnasios`,
+    description: SITE_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE, alt: SITE_NAME }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${SITE_NAME} | Equipamiento para gimnasios`,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default async function RootLayout({
@@ -46,6 +73,8 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://us-assets.i.posthog.com" crossOrigin="" />
       </head>
       <body suppressHydrationWarning className="antialiased">
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <ErrorBoundary>
           <PostHogProvider>
             <AuthProvider>

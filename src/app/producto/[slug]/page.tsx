@@ -8,6 +8,8 @@ import { getCachedProduct, getCachedProducts } from '@/lib/supabase/queries';
 import { mapProductToCard } from '@/lib/mappers/productMapper';
 import { optimizeCloudinaryUrl } from '@/lib/utils/images';
 import ProductDetailClient from './ProductDetailClient';
+import JsonLd from '@/components/seo/JsonLd';
+import { productJsonLd, breadcrumbJsonLd } from '@/lib/seo/structured-data';
 
 export const revalidate = 60;
 
@@ -33,7 +35,7 @@ export async function generateMetadata({
   const description = (product.short_description ?? product.description ?? '').slice(0, 160);
 
   return {
-    title: `${product.name} | AM Performance`,
+    title: product.name,
     description,
     alternates: { canonical: `/producto/${product.slug}` },
     openGraph: {
@@ -72,6 +74,14 @@ export default async function ProductDetailPage({
 
   return (
     <main className="min-h-screen">
+      <JsonLd data={productJsonLd(product)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Catálogo', url: '/catalogo' },
+          { name: product.category.name, url: `/catalogo?categoria=${product.category.slug}` },
+          { name: product.name, url: `/producto/${product.slug}` },
+        ])}
+      />
       <Navbar />
       <ProductDetailClient key={product.id} product={product} />
 

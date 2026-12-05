@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import NoIndexMeta from '@/components/seo/NoIndexMeta';
 import {
   LayoutDashboard,
   Package,
@@ -52,6 +53,7 @@ export default function AdminLayout({
 
   return (
     <div className="min-h-screen bg-brutal-black flex">
+      <NoIndexMeta />
       {/* Mobile Sidebar Toggle */}
       <button
         className="md:hidden fixed top-4 left-4 z-50 p-2 bg-white/5 border border-white/10"
