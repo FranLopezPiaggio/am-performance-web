@@ -41,6 +41,27 @@ export interface CachedItem<T> {
 // ==========================================
 
 /**
+ * Resuelve `fallback` si la promesa tarda más de `ms` o si falla.
+ * Evita que una caída de Upstash bloquee el render de una página.
+ */
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    promise
+      .then((value) => {
+        clearTimeout(timer);
+        resolve(value);
+      })
+      .catch(() => {
+        clearTimeout(timer);
+        resolve(fallback);
+      });
+  });
+}
+
+const REDIS_GET_TIMEOUT_MS = 400;
+
+/**
  * Obtiene un valor del cache o lo genera si no existe.
  * @param key - Clave única para el cache
  * @param fetcher - Función que genera los datos si no hay cache
@@ -54,16 +75,16 @@ export async function getOrSet<T>(
   const { ttl = 3600, prefix = 'amp' } = options;
 
   const cacheKey = `${prefix}:${key}`;
-  
+
   try {
-    // 1. Intentar obtener del cache
-    const cached = await redis.get<CachedItem<T>>(cacheKey);
-    
+    // 1. Intentar obtener del cache con timeout: si Upstash no responde, seguir sin cache.
+    const cached = await withTimeout(redis.get<CachedItem<T>>(cacheKey), REDIS_GET_TIMEOUT_MS, null);
+
     if (cached) {
       // Verificar si expiró
       if (cached.expiresAt && cached.expiresAt < Date.now()) {
-        // Cache expiró, eliminar
-        await redis.del(cacheKey);
+        // Cache expiró, eliminar (sin bloquear)
+        void redis.del(cacheKey).catch(() => undefined);
       } else {
         return cached.data;
       }
@@ -76,20 +97,16 @@ export async function getOrSet<T>(
   // 2. Generar datos
   const data = await fetcher();
 
-  try {
-    // 3. Guardar en cache
-    const cacheItem: CachedItem<T> = {
-      data,
-      timestamp: Date.now(),
-      expiresAt: Date.now() + ttl * 1000,
-    };
-    
-    // Upstash set with EX option
-    await redis.set(cacheKey, cacheItem, { ex: ttl });
-  } catch (error) {
-    // Si falla guardar, no es crítico
+  // 3. Guardar en cache sin bloquear la respuesta
+  const cacheItem: CachedItem<T> = {
+    data,
+    timestamp: Date.now(),
+    expiresAt: Date.now() + ttl * 1000,
+  };
+
+  void redis.set(cacheKey, cacheItem, { ex: ttl }).catch((error) => {
     console.warn('[Cache] Redis set failed:', error);
-  }
+  });
 
   return data;
 }

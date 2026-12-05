@@ -7,7 +7,8 @@ import type {
   ProductVariant,
   ProductImage,
 } from '@/types/database';
-import { getOrSet } from '@/lib/cache/redis';
+// getOrSet queda para cotizaciones de envío (llamadas externas caras).
+// El count de productos ya no lo usa.
 
 // Re-export types for convenience
 export type { Database };
@@ -187,25 +188,23 @@ export async function getProductCount(
   supabase: SupabaseClient<Database>,
   filters: Omit<ProductFilters, 'limit' | 'offset'> = {}
 ): Promise<number> {
-  const cacheKey = `product-count:${filters.categorySlug || 'all'}:${filters.isActive ?? true}`;
+  // COUNT directo: es una query barata (~0.3s). Meter Redis acá agregaba ~8.5s
+  // cuando Upstash no responde (Fase 0, medido A/B en producción).
+  let query = supabase
+    .from('products')
+    .select('*', { count: 'exact', head: true });
 
-  return getOrSet(cacheKey, async () => {
-    let query = supabase
-      .from('products')
-      .select('*', { count: 'exact', head: true });
-
-    if (filters.categorySlug) {
-      const ids = await resolveCategoryIds(supabase, filters.categorySlug);
-      if (ids.length > 0) query = query.in('category_id', ids);
+  if (filters.categorySlug) {
+    const ids = await resolveCategoryIds(supabase, filters.categorySlug);
+    if (ids.length > 0) query = query.in('category_id', ids);
+  }
+  if (filters.isActive !== undefined) {
+    if (filters.isActive !== null) {
+      query = query.eq('is_active', filters.isActive);
     }
-    if (filters.isActive !== undefined) {
-      if (filters.isActive !== null) {
-        query = query.eq('is_active', filters.isActive);
-      }
-    }
+  }
 
-    const { count, error } = await query;
-    if (error) throw error;
-    return count || 0;
-  }, { ttl: 300 }); // ponytail: 5min TTL, el catálogo no cambia frecuentemente
+  const { count, error } = await query;
+  if (error) throw error;
+  return count || 0;
 }

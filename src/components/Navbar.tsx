@@ -29,13 +29,12 @@ export default function Navbar() {
     const id = setTimeout(() => setIsCategoriesOpen(false), 150);
     setMenuTimeout(id);
   };
-  const { totalItems } = useCart();
+  const { totalItems, isHydrated } = useCart();
   const allCategories = useCategoriesContext();
   const categories = allCategories.filter(c => !c.parent_id);
   const categoriesRef = React.useRef<HTMLDivElement>(null);
   const router = useRouter();
   const { user, signOut } = useAuth();
-  const [isClient, setIsClient] = useState<boolean>(() => typeof window !== 'undefined');
   const pathname = usePathname();
   const isHome = pathname === '/';
   const [isOverHero, setIsOverHero] = useState(false);
@@ -67,11 +66,6 @@ export default function Navbar() {
       setSearchQuery('');
     }
   };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsClient(true);
-  }, []);
 
   const btnClass = "flex items-center space-x-2 px-4 py-2 text-sm font-medium uppercase tracking-widest border border-white/20 text-white/60 hover:text-white hover:border-white/40 transition-colors duration-200";
 
@@ -186,9 +180,8 @@ export default function Navbar() {
               ) : null}
               <Link href="/carrito" className="p-3 hover:text-neon-green transition-colors relative" aria-label="Ver carrito">
                 <ShoppingCart size={20} />
-                {isClient && totalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-neon-green text-brutal-black text-[10px] font-bold w-4 h-4 flex items-center justify-center"
-                    suppressHydrationWarning={true}>
+                {isHydrated && totalItems > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-neon-green text-brutal-black text-[10px] font-bold w-4 h-4 flex items-center justify-center">
                     {totalItems}
                   </span>
                 )}

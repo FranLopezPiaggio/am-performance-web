@@ -74,6 +74,7 @@ const InputField: React.FC<InputFieldProps> = ({
 export default function CartPage() {
   const {
     cart,
+    isHydrated,
     removeFromCart,
     updateQuantity,
     totalPrice,
@@ -211,6 +212,27 @@ export default function CartPage() {
     clearCart();
     window.location.href = "/gracias";
   };
+
+  if (!isHydrated) {
+    return (
+      <main className="min-h-screen">
+        <Navbar />
+        <div className="max-w-7xl mx-auto px-4 pt-32 pb-24">
+          <div className="h-16 w-64 bg-white/5 animate-pulse mb-12" />
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+            <div className="lg:col-span-2 space-y-4">
+              <div className="h-32 bg-white/5 animate-pulse" />
+              <div className="h-32 bg-white/5 animate-pulse" />
+            </div>
+            <div className="lg:col-span-2 space-y-8">
+              <div className="h-72 bg-white/5 animate-pulse" />
+              <div className="h-40 bg-white/5 animate-pulse" />
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   if (cart.length === 0) {
     return (

@@ -51,6 +51,9 @@ type AddToCartProduct = BaseProduct & {
 
 interface CartContextType {
   cart: CartItem[];
+  // true recién después de leer localStorage en el cliente: server y primer
+  // render del cliente coinciden (carrito vacío) y no hay hydration mismatch.
+  isHydrated: boolean;
   addToCart: (product: AddToCartProduct, quantity: number) => void;
   removeFromCart: (lineId: string) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
@@ -68,28 +71,34 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    if (typeof window !== 'undefined') {
-      const savedCart = localStorage.getItem('am-performance-cart');
-      if (savedCart) {
-        try {
-          const items: CartItem[] = JSON.parse(savedCart);
-          // Migración: carritos guardados antes de lineId
-          return items.map((item) => ({
-            ...item,
-            lineId: item.lineId ?? (item.variantId ? `${item.id}:${item.variantId}` : item.id),
-          }));
-        } catch (e) {
-          console.error('Failed to parse cart', e);
-        }
-      }
-    }
-    return [];
-  });
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem('am-performance-cart');
+      if (savedCart) {
+        const items: CartItem[] = JSON.parse(savedCart);
+        // Migración: carritos guardados antes de lineId
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setCart(
+          items.map((item) => ({
+            ...item,
+            lineId: item.lineId ?? (item.variantId ? `${item.id}:${item.variantId}` : item.id),
+          })),
+        );
+      }
+    } catch (e) {
+      console.error('Failed to parse cart', e);
+    } finally {
+      setIsHydrated(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
     localStorage.setItem('am-performance-cart', JSON.stringify(cart));
-  }, [cart]);
+  }, [cart, isHydrated]);
 
   const addToCart = (product: AddToCartProduct, quantity: number) => {
     // Convert StaticImageData to string for localStorage
@@ -168,6 +177,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     <CartContext.Provider
       value={{
         cart,
+        isHydrated,
         addToCart,
         removeFromCart,
         updateQuantity,
